@@ -2,119 +2,225 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>GY Virtual Support 2026 Wrapped</title>
-<meta name="claude:search" content="Spotify Wrapped style year-in-review presentation for GY Virtual Support team accomplishments in 2026. Task-based interactive scrolling slides with animated stats covering lead management, data cleanup, application processing, MedSupp sales, marketing, graphic design, video editing, and appointment campaigns.">
+<meta name="claude:search" content="Spotify Wrapped style year-in-review presentation for GY Virtual Support team accomplishments in 2026. Interactive story-style with tap navigation, animated gradients, confetti, equalizer bars, and swipe gestures.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-black: #121212;
   --green: #1DB954;
   --font-display: 'Outfit', sans-serif;
   --font-body: 'DM Sans', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-snap-type: y mandatory; overflow-y: auto; scroll-behavior: smooth; }
-body { font-family: var(--font-body); background: var(--bg-black); color: #fff; -webkit-font-smoothing: antialiased; }
+html, body { height: 100%; overflow: hidden; touch-action: pan-y; }
+body { font-family: var(--font-body); background: #000; color: #fff; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+
+/* Story progress bars */
+.story-progress { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 3px; padding: 12px 10px 0; z-index: 200; }
+.story-seg { flex: 1; height: 3px; background: rgba(255,255,255,.2); border-radius: 2px; overflow: hidden; }
+.story-seg-fill { height: 100%; width: 0; background: #fff; border-radius: 2px; transition: width .3s linear; }
+.story-seg.done .story-seg-fill { width: 100%; }
+.story-seg.active .story-seg-fill { width: 100%; transition: none; }
+
+/* Slide container */
+.slides-wrap { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
 
 .slide {
-  min-height: 100vh; min-height: 100dvh;
-  scroll-snap-align: start;
+  position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 48px 24px; position: relative; overflow: hidden; text-align: center;
+  padding: 56px 24px 32px; text-align: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .4s ease, transform .4s ease;
+  transform: scale(.96);
+  overflow-y: auto; overflow-x: hidden;
 }
-.slide-inner { max-width: 540px; width: 100%; z-index: 2; position: relative; }
-.slide-inner > * { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
-.slide.visible .slide-inner > * { opacity: 1; transform: translateY(0); }
-.slide.visible .slide-inner > *:nth-child(2) { transition-delay: .15s; }
-.slide.visible .slide-inner > *:nth-child(3) { transition-delay: .3s; }
-.slide.visible .slide-inner > *:nth-child(4) { transition-delay: .45s; }
-.slide.visible .slide-inner > *:nth-child(5) { transition-delay: .6s; }
-.slide.visible .slide-inner > *:nth-child(6) { transition-delay: .75s; }
+.slide.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 10; }
+.slide.exit-left { opacity: 0; visibility: visible; transform: translateX(-30%) scale(.9); z-index: 5; }
+.slide.exit-right { opacity: 0; visibility: visible; transform: translateX(30%) scale(.9); z-index: 5; }
+.slide.enter-right { opacity: 0; visibility: visible; transform: translateX(30%) scale(.96); z-index: 10; }
+.slide.enter-left { opacity: 0; visibility: visible; transform: translateX(-30%) scale(.96); z-index: 10; }
 
-.eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; margin-bottom: 12px; }
-.big-number { font-family: var(--font-display); font-weight: 900; font-size: clamp(60px, 14vw, 110px); line-height: 1; margin: 8px 0; }
-.big-label { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 5.5vw, 44px); line-height: 1.15; margin: 8px 0; text-wrap: balance; }
-.sub-text { font-size: 15px; line-height: 1.55; opacity: .8; margin-top: 16px; max-width: 420px; margin-left: auto; margin-right: auto; }
+/* Animated gradient backgrounds */
+.slide::before {
+  content: ''; position: absolute; inset: -50%; width: 200%; height: 200%;
+  z-index: 0; opacity: .85; pointer-events: none;
+}
+.slide > * { position: relative; z-index: 2; }
 
-.stat-row { display: flex; justify-content: center; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
-.stat-item { text-align: center; }
-.stat-value { font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 7vw, 48px); line-height: 1; }
-.stat-label { font-size: 12px; opacity: .6; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+@keyframes gradShift { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.grad-rotate::before { animation: gradShift 20s linear infinite; }
 
-.task-card { background: rgba(255,255,255,.07); border-radius: 20px; padding: 24px 20px; margin-top: 16px; backdrop-filter: blur(10px); text-align: left; }
-.task-title { font-family: var(--font-display); font-weight: 900; font-size: 22px; margin-bottom: 4px; }
-.task-who { font-size: 12px; opacity: .5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
-.task-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.task-stat { background: rgba(255,255,255,.05); border-radius: 12px; padding: 12px; }
-.task-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 26px; line-height: 1; }
-.task-stat-label { font-size: 11px; opacity: .55; margin-top: 3px; line-height: 1.3; }
+/* Tap zones */
+.tap-zone { position: fixed; top: 0; bottom: 0; z-index: 50; cursor: pointer; }
+.tap-left { left: 0; width: 30%; }
+.tap-right { right: 0; width: 70%; }
+
+/* Equalizer bars */
+.eq-bars { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 50px; margin-bottom: 20px; }
+.eq-bar { width: 4px; border-radius: 2px; background: rgba(255,255,255,.5); }
+@keyframes eqPulse1 { 0%,100% { height: 12px; } 50% { height: 42px; } }
+@keyframes eqPulse2 { 0%,100% { height: 28px; } 50% { height: 14px; } }
+@keyframes eqPulse3 { 0%,100% { height: 20px; } 50% { height: 48px; } }
+@keyframes eqPulse4 { 0%,100% { height: 35px; } 50% { height: 10px; } }
+@keyframes eqPulse5 { 0%,100% { height: 15px; } 50% { height: 38px; } }
+.slide.active .eq-bar:nth-child(5n+1) { animation: eqPulse1 1.1s ease-in-out infinite; }
+.slide.active .eq-bar:nth-child(5n+2) { animation: eqPulse2 0.9s ease-in-out infinite; }
+.slide.active .eq-bar:nth-child(5n+3) { animation: eqPulse3 1.3s ease-in-out infinite; }
+.slide.active .eq-bar:nth-child(5n+4) { animation: eqPulse4 1.0s ease-in-out infinite; }
+.slide.active .eq-bar:nth-child(5n+5) { animation: eqPulse5 1.2s ease-in-out infinite; }
+.slide:not(.active) .eq-bar { animation: none !important; }
+
+/* Text reveal animations */
+.reveal { opacity: 0; transform: translateY(40px); }
+.slide.active .reveal { animation: revealUp .7s ease forwards; }
+.slide.active .reveal:nth-child(2) { animation-delay: .2s; }
+.slide.active .reveal:nth-child(3) { animation-delay: .4s; }
+.slide.active .reveal:nth-child(4) { animation-delay: .6s; }
+.slide.active .reveal:nth-child(5) { animation-delay: .8s; }
+.slide.active .reveal:nth-child(6) { animation-delay: 1s; }
+@keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Number pop */
+@keyframes numberPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.slide.active .num-pop { animation: numberPop .8s cubic-bezier(.17,.67,.35,1.3) forwards; animation-delay: .3s; opacity: 0; }
+
+/* Confetti canvas */
+#confetti { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+
+/* Floating circles */
+.float-circle {
+  position: absolute; border-radius: 50%; pointer-events: none; opacity: .08;
+  animation: floatDrift 8s ease-in-out infinite alternate;
+}
+@keyframes floatDrift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(20px,-30px) scale(1.1); } }
+
+/* Slide content */
+.slide-inner { max-width: 500px; width: 100%; }
+.eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; opacity: .6; margin-bottom: 10px; }
+.big-number { font-family: var(--font-display); font-weight: 900; font-size: clamp(64px, 16vw, 120px); line-height: .95; margin: 8px 0; background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,.7) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.big-label { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 6vw, 48px); line-height: 1.1; margin: 8px 0; text-wrap: balance; }
+.sub-text { font-size: 14px; line-height: 1.6; opacity: .7; margin-top: 14px; max-width: 400px; margin-left: auto; margin-right: auto; }
+
+/* Task cards */
+.task-card { background: rgba(255,255,255,.08); border-radius: 20px; padding: 22px 18px; margin-top: 14px; backdrop-filter: blur(12px); text-align: left; border: 1px solid rgba(255,255,255,.06); }
+.task-title { font-family: var(--font-display); font-weight: 900; font-size: 20px; margin-bottom: 3px; }
+.task-who { font-size: 11px; opacity: .45; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 12px; }
+.task-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.task-stat { background: rgba(255,255,255,.06); border-radius: 14px; padding: 14px 12px; transition: transform .3s ease, background .3s ease; }
+.task-stat:active { transform: scale(.96); background: rgba(255,255,255,.12); }
+.task-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 28px; line-height: 1; }
+.task-stat-label { font-size: 10px; opacity: .5; margin-top: 4px; line-height: 1.3; text-transform: uppercase; letter-spacing: .5px; }
 .task-stats.three { grid-template-columns: 1fr 1fr 1fr; }
 
-.top-list { text-align: left; margin-top: 16px; list-style: none; }
-.top-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+/* Hours grid */
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; text-align: left; }
+.hours-item { background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 14px; transition: transform .3s ease; }
+.hours-item:active { transform: scale(.96); }
+.hours-name { font-weight: 600; font-size: 12px; opacity: .7; text-transform: uppercase; letter-spacing: .5px; }
+.hours-val { font-family: var(--font-display); font-weight: 900; font-size: 24px; margin-top: 2px; }
+
+/* Top list */
+.top-list { text-align: left; margin-top: 14px; list-style: none; }
+.top-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
 .top-list li:last-child { border-bottom: none; }
-.rank { font-family: var(--font-display); font-weight: 900; font-size: 24px; min-width: 32px; opacity: .35; }
-.item-name { font-weight: 700; font-size: 14px; flex: 1; }
-.item-value { font-family: var(--font-display); font-weight: 700; font-size: 16px; opacity: .75; }
+.rank { font-family: var(--font-display); font-weight: 900; font-size: 22px; min-width: 28px; opacity: .3; }
+.item-name { font-weight: 600; font-size: 13px; flex: 1; }
+.item-value { font-family: var(--font-display); font-weight: 700; font-size: 15px; opacity: .7; }
+.top-list li { opacity: 0; transform: translateX(-20px); }
+.slide.active .top-list li { animation: listReveal .5s ease forwards; }
+.slide.active .top-list li:nth-child(1) { animation-delay: .2s; }
+.slide.active .top-list li:nth-child(2) { animation-delay: .3s; }
+.slide.active .top-list li:nth-child(3) { animation-delay: .4s; }
+.slide.active .top-list li:nth-child(4) { animation-delay: .5s; }
+.slide.active .top-list li:nth-child(5) { animation-delay: .6s; }
+.slide.active .top-list li:nth-child(6) { animation-delay: .7s; }
+.slide.active .top-list li:nth-child(7) { animation-delay: .8s; }
+.slide.active .top-list li:nth-child(8) { animation-delay: .9s; }
+.slide.active .top-list li:nth-child(9) { animation-delay: 1s; }
+.slide.active .top-list li:nth-child(10) { animation-delay: 1.1s; }
+@keyframes listReveal { to { opacity: 1; transform: translateX(0); } }
 
-.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; text-align: left; }
-.hours-item { background: rgba(255,255,255,.06); border-radius: 12px; padding: 12px 14px; }
-.hours-name { font-weight: 700; font-size: 14px; }
-.hours-val { font-family: var(--font-display); font-weight: 900; font-size: 22px; margin-top: 2px; }
-.hours-note { font-size: 11px; opacity: .45; }
+/* Logo mark */
+.logo-mark { font-family: var(--font-display); font-weight: 900; font-size: 16px; letter-spacing: 4px; opacity: .4; margin-bottom: 16px; }
 
-.scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .4; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; animation: bounce 2s infinite; }
-@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
-.scroll-hint svg { width: 18px; height: 18px; }
+/* Swipe hint */
+.swipe-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; opacity: .35; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+@keyframes tapPulse { 0%,100% { opacity: .35; } 50% { opacity: .7; } }
+.swipe-hint { animation: tapPulse 2.5s ease-in-out infinite; }
 
-.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--green); z-index: 100; transition: width .3s ease; border-radius: 0 2px 2px 0; }
-.nav-dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 100; }
-.nav-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.2); cursor: pointer; transition: background .3s, transform .3s; border: none; padding: 0; }
-.nav-dot.active { background: #fff; transform: scale(1.5); }
+/* Circular progress ring on closing */
+.ring-wrap { width: 180px; height: 180px; margin: 0 auto 20px; position: relative; }
+.ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 6; }
+.ring-fill { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 502; stroke-dashoffset: 502; transition: stroke-dashoffset 2s ease; }
+.slide.active .ring-fill { stroke-dashoffset: 0; }
+.ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-number { font-family: var(--font-display); font-weight: 900; font-size: 48px; }
+.ring-text { font-size: 11px; opacity: .5; text-transform: uppercase; letter-spacing: 1.5px; }
 
-.circle-deco { position: absolute; border-radius: 50%; opacity: .07; pointer-events: none; }
-.logo-mark { font-family: var(--font-display); font-weight: 900; font-size: 18px; letter-spacing: 3px; opacity: .5; margin-bottom: 20px; }
-
+/* Responsive */
 @media (max-width: 480px) {
-  .stat-row { gap: 16px; }
   .task-stats { grid-template-columns: 1fr; }
   .task-stats.three { grid-template-columns: 1fr; }
   .hours-grid { grid-template-columns: 1fr; }
-  .nav-dots { right: 6px; gap: 6px; }
-  .nav-dot { width: 5px; height: 5px; }
+  .task-stat-value { font-size: 24px; }
+  .slide { padding: 52px 18px 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide-inner > * { opacity: 1; transform: none; transition: none; }
-  .scroll-hint { animation: none; }
-  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .slide.active .reveal { animation: none; opacity: 1; transform: none; }
+  .eq-bar { animation: none !important; }
+  .float-circle { animation: none; }
+  .swipe-hint { animation: none; }
+  .slide { transition: none; }
 }
 </style>
 </head>
 <body>
-<div class="progress-bar" id="progress"></div>
-<nav class="nav-dots" id="navDots"></nav>
+
+<!-- Story progress -->
+<div class="story-progress" id="storyProgress"></div>
+
+<!-- Tap zones -->
+<div class="tap-zone tap-left" id="tapLeft"></div>
+<div class="tap-zone tap-right" id="tapRight"></div>
+
+<!-- Confetti -->
+<canvas id="confetti"></canvas>
+
+<!-- Slides -->
+<div class="slides-wrap" id="slidesWrap">
 
 <!-- SLIDE 1: Intro -->
-<section class="slide" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
-  <div class="circle-deco" style="width:400px;height:400px;background:#1DB954;top:-100px;right:-100px;"></div>
-  <div class="circle-deco" style="width:250px;height:250px;background:#e94560;bottom:-60px;left:-60px;"></div>
+<section class="slide active" data-bg="linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%)">
+  <div class="float-circle" style="width:350px;height:350px;background:var(--green);top:-80px;right:-80px;"></div>
+  <div class="float-circle" style="width:200px;height:200px;background:#e94560;bottom:-40px;left:-40px;animation-delay:-3s;"></div>
   <div class="slide-inner">
-    <p class="eyebrow">GY Virtual Support</p>
-    <p class="big-label" style="font-size:clamp(38px,9vw,68px);">Your 2026<br>Wrapped</p>
-    <p class="sub-text">It's been a year of big numbers and bigger impact. Let's look back at what the team accomplished.</p>
+    <div class="eq-bars reveal">
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+    <p class="eyebrow reveal">GY Virtual Support</p>
+    <p class="big-label reveal" style="font-size:clamp(40px,10vw,72px);">Your 2026<br>Wrapped</p>
+    <p class="sub-text reveal">It's been a year of big numbers and bigger impact. Let's look back at what the team accomplished.</p>
   </div>
-  <div class="scroll-hint"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>
+  <div class="swipe-hint">Tap to continue &rarr;</div>
 </section>
 
 <!-- SLIDE 2: Team Hours -->
-<section class="slide" style="background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);">
-  <div class="circle-deco" style="width:500px;height:500px;background:#38ef7d;top:-200px;left:-200px;"></div>
+<section class="slide grad-rotate" data-bg="linear-gradient(135deg, #2d1b69 0%, #11998e 100%)">
+  <div class="float-circle" style="width:450px;height:450px;background:#38ef7d;top:-180px;left:-180px;"></div>
   <div class="slide-inner">
-    <p class="eyebrow">Total Hours Rendered</p>
-    <p class="big-number">8,274</p>
-    <p class="big-label">hours of work</p>
-    <div class="hours-grid">
+    <p class="eyebrow reveal">Total Hours Rendered</p>
+    <p class="big-number num-pop">8,274</p>
+    <p class="big-label reveal">hours of work</p>
+    <div class="hours-grid reveal">
       <div class="hours-item"><div class="hours-name">King Lozano</div><div class="hours-val">1,669</div></div>
       <div class="hours-item"><div class="hours-name">Karl Heinrich Ferrera</div><div class="hours-val">1,658</div></div>
       <div class="hours-item"><div class="hours-name">Rina Sismundo</div><div class="hours-val">1,657</div></div>
@@ -126,238 +232,424 @@ body { font-family: var(--font-body); background: var(--bg-black); color: #fff; 
   </div>
 </section>
 
-<!-- SLIDE 3: Lead Management & Salesforce -->
-<section class="slide" style="background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%);">
+<!-- SLIDE 3: Lead Management -->
+<section class="slide" data-bg="linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%)">
+  <div class="float-circle" style="width:300px;height:300px;background:#e94560;top:-60px;right:-80px;animation-delay:-2s;"></div>
   <div class="slide-inner">
-    <p class="eyebrow">Lead Management &amp; Salesforce</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Lead Management &amp; Salesforce</p>
+    <div class="task-card reveal">
       <div class="task-title">Salesforce &amp; CRM Operations</div>
       <div class="task-who">King Lozano &bull; Rey Fetizanan</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">16,610</div><div class="task-stat-label">Contacts Dispositioned on Salesforce</div></div>
+        <div class="task-stat"><div class="task-stat-value">16,610</div><div class="task-stat-label">Contacts Dispositioned</div></div>
         <div class="task-stat"><div class="task-stat-value">1,639</div><div class="task-stat-label">MedSupp Leads Updated</div></div>
       </div>
     </div>
-    <p class="sub-text">King managed Salesforce dispositions across 49 weeks of WellCare monitoring. Rey kept the MedSupp pipeline organized and leads flowing to agents.</p>
+    <p class="sub-text reveal">King managed Salesforce dispositions across 49 weeks of WellCare monitoring. Rey kept the MedSupp pipeline organized and leads flowing to agents.</p>
   </div>
 </section>
 
-<!-- SLIDE 4: Medicare Helper Support -->
-<section class="slide" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+<!-- SLIDE 4: Medicare Helper -->
+<section class="slide" data-bg="linear-gradient(135deg, #11998e 0%, #38ef7d 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">Medicare Helper Support</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Medicare Helper Support</p>
+    <p class="big-number num-pop">11,497</p>
+    <p class="big-label reveal">contacts updated</p>
+    <div class="task-card reveal">
       <div class="task-title">Helper CRM &amp; Five9 Dialer</div>
       <div class="task-who">King Lozano</div>
       <div class="task-stats three">
-        <div class="task-stat"><div class="task-stat-value">11,497</div><div class="task-stat-label">Contacts Updated on Medicare Helper</div></div>
-        <div class="task-stat"><div class="task-stat-value">8,763</div><div class="task-stat-label">Contacts Uploaded to Five9</div></div>
-        <div class="task-stat"><div class="task-stat-value">158</div><div class="task-stat-label">WellCare Sorting Sessions</div></div>
+        <div class="task-stat"><div class="task-stat-value">11,497</div><div class="task-stat-label">Helper Contacts</div></div>
+        <div class="task-stat"><div class="task-stat-value">8,763</div><div class="task-stat-label">Five9 Uploads</div></div>
+        <div class="task-stat"><div class="task-stat-value">158</div><div class="task-stat-label">Sorting Sessions</div></div>
       </div>
     </div>
-    <p class="sub-text">King kept Medicare Helper and Five9 in sync across the entire year &mdash; sorting, uploading, and updating thousands of contacts for the WellCare campaign.</p>
   </div>
 </section>
 
 <!-- SLIDE 5: Data Cleanup -->
-<section class="slide" style="background: linear-gradient(135deg, #e94560 0%, #533483 100%);">
-  <div class="circle-deco" style="width:350px;height:350px;background:#fff;bottom:-100px;right:-100px;"></div>
+<section class="slide" data-bg="linear-gradient(135deg, #e94560 0%, #533483 100%)">
+  <div class="float-circle" style="width:320px;height:320px;background:#fff;bottom:-80px;right:-80px;"></div>
   <div class="slide-inner">
-    <p class="eyebrow">Data Cleanup &amp; Duplicate Merging</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Data Cleanup</p>
+    <p class="big-number num-pop">1,878</p>
+    <p class="big-label reveal">duplicates merged</p>
+    <div class="task-card reveal">
       <div class="task-title">Duplicate Contact Merging</div>
       <div class="task-who">Apprile Navarro &bull; Joel Presincula</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">1,680</div><div class="task-stat-label">Duplicates Merged (Apprile)</div></div>
-        <div class="task-stat"><div class="task-stat-value">198</div><div class="task-stat-label">Duplicates Merged (Joel)</div></div>
+        <div class="task-stat"><div class="task-stat-value">1,680</div><div class="task-stat-label">Merged by Apprile</div></div>
+        <div class="task-stat"><div class="task-stat-value">198</div><div class="task-stat-label">Merged by Joel</div></div>
       </div>
     </div>
-    <p class="sub-text">1,878 duplicate contacts cleaned from the CRM. That's nearly 2,000 records keeping the database accurate and agent-ready.</p>
   </div>
 </section>
 
 <!-- SLIDE 6: Application Processing -->
-<section class="slide" style="background: linear-gradient(135deg, #533483 0%, #e94560 50%, #f38181 100%);">
+<section class="slide" data-bg="linear-gradient(135deg, #533483 0%, #e94560 50%, #f38181 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">Application Processing &amp; Verification</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Application Processing</p>
+    <div class="task-card reveal">
       <div class="task-title">Pending Apps &amp; MAPD Verification</div>
       <div class="task-who">Joel Presincula</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">1,350</div><div class="task-stat-label">Applications Tracked to Pending</div></div>
-        <div class="task-stat"><div class="task-stat-value">924</div><div class="task-stat-label">Applications Verified (KPI)</div></div>
+        <div class="task-stat"><div class="task-stat-value">1,350</div><div class="task-stat-label">Applications Tracked</div></div>
+        <div class="task-stat"><div class="task-stat-value">924</div><div class="task-stat-label">Apps Verified (KPI)</div></div>
         <div class="task-stat"><div class="task-stat-value">387</div><div class="task-stat-label">Moved to MAPD Issued</div></div>
         <div class="task-stat"><div class="task-stat-value">2,150</div><div class="task-stat-label">Terminations Tracked</div></div>
       </div>
     </div>
-    <p class="sub-text">Joel processed the full application lifecycle &mdash; from submission to issuance &mdash; keeping the pipeline clean and clients covered.</p>
+    <p class="sub-text reveal">Joel processed the full application lifecycle &mdash; from submission to issuance &mdash; keeping the pipeline clean and clients covered.</p>
   </div>
 </section>
 
-<!-- SLIDE 7: MedSupp Quoting & Sales -->
-<section class="slide" style="background: linear-gradient(135deg, #0f3460 0%, #533483 100%);">
+<!-- SLIDE 7: MedSupp Quoting -->
+<section class="slide" data-bg="linear-gradient(135deg, #0f3460 0%, #533483 100%)">
+  <div class="float-circle" style="width:280px;height:280px;background:#533483;top:-60px;left:-80px;animation-delay:-4s;"></div>
   <div class="slide-inner">
-    <p class="eyebrow">MedSupp Quoting &amp; Sales Support</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">MedSupp Quoting &amp; Sales</p>
+    <div class="task-card reveal">
       <div class="task-title">Quotes, Leads &amp; Conversions</div>
       <div class="task-who">Rey Anthony Fetizanan</div>
       <div class="task-stats three">
         <div class="task-stat"><div class="task-stat-value">464</div><div class="task-stat-label">Quotes Generated</div></div>
-        <div class="task-stat"><div class="task-stat-value">1,639</div><div class="task-stat-label">Leads Updated on Pipeline</div></div>
-        <div class="task-stat"><div class="task-stat-value">92</div><div class="task-stat-label">Converted to Appointments</div></div>
+        <div class="task-stat"><div class="task-stat-value">1,639</div><div class="task-stat-label">Pipeline Leads</div></div>
+        <div class="task-stat"><div class="task-stat-value">92</div><div class="task-stat-label">Converted</div></div>
       </div>
     </div>
-    <p class="sub-text">Rey generated hundreds of MedSupp quotes and organized the replacement pipeline &mdash; turning leads into real agent appointments.</p>
+    <p class="sub-text reveal">Rey generated hundreds of MedSupp quotes and organized the replacement pipeline &mdash; turning leads into real agent appointments.</p>
   </div>
 </section>
 
 <!-- SLIDE 8: Appointment Campaign -->
-<section class="slide" style="background: linear-gradient(135deg, #f38181 0%, #e94560 50%, #533483 100%);">
+<section class="slide" data-bg="linear-gradient(135deg, #f38181 0%, #e94560 50%, #533483 100%)" data-confetti="true">
   <div class="slide-inner">
-    <p class="eyebrow">MedSupp Lead Generation Campaign</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">MedSupp Lead Gen Campaign</p>
+    <p class="big-number num-pop">94</p>
+    <p class="big-label reveal">deals sold</p>
+    <div class="task-card reveal">
       <div class="task-title">Appointment Setting &amp; Live Transfers</div>
       <div class="task-who">King Lozano &bull; Dom Soltes &bull; Apprile Navarro</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">472</div><div class="task-stat-label">Total Appointments Set</div></div>
-        <div class="task-stat"><div class="task-stat-value">299</div><div class="task-stat-label">Shows (63% Show Rate)</div></div>
+        <div class="task-stat"><div class="task-stat-value">472</div><div class="task-stat-label">Appointments Set</div></div>
+        <div class="task-stat"><div class="task-stat-value">299</div><div class="task-stat-label">Shows (63%)</div></div>
         <div class="task-stat"><div class="task-stat-value">94</div><div class="task-stat-label">Deals Sold</div></div>
         <div class="task-stat"><div class="task-stat-value">84%</div><div class="task-stat-label">MedSupp Show Rate</div></div>
       </div>
     </div>
-    <p class="sub-text">241 MedSupp appointments alone &mdash; with an 84% show rate. King set 210 and Dom set 218 appointments across all campaigns.</p>
   </div>
 </section>
 
-<!-- SLIDE 9: Client Comms & Reputation -->
-<section class="slide" style="background: linear-gradient(135deg, #2d1b69 0%, #e94560 100%);">
+<!-- SLIDE 9: Client Comms -->
+<section class="slide" data-bg="linear-gradient(135deg, #2d1b69 0%, #e94560 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">Client Communications &amp; Reputation</p>
-    <div class="task-card">
-      <div class="task-title">Inbox, Conversations &amp; Google Reviews</div>
+    <p class="eyebrow reveal">Client Comms &amp; Reputation</p>
+    <div class="task-card reveal">
+      <div class="task-title">Inbox, Conversations &amp; Reviews</div>
       <div class="task-who">Joel Presincula &bull; Apprile Navarro</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">404</div><div class="task-stat-label">Client Conversations Attended (Apprile)</div></div>
-        <div class="task-stat"><div class="task-stat-value">101</div><div class="task-stat-label">Google Reviews Gathered (Apprile)</div></div>
-        <div class="task-stat"><div class="task-stat-value">104</div><div class="task-stat-label">Inbox Management Sessions (Joel)</div></div>
-        <div class="task-stat"><div class="task-stat-value">97</div><div class="task-stat-label">Reputation Mgmt Sessions (Joel)</div></div>
+        <div class="task-stat"><div class="task-stat-value">404</div><div class="task-stat-label">Conversations (Apprile)</div></div>
+        <div class="task-stat"><div class="task-stat-value">101</div><div class="task-stat-label">Google Reviews (Apprile)</div></div>
+        <div class="task-stat"><div class="task-stat-value">104</div><div class="task-stat-label">Inbox Sessions (Joel)</div></div>
+        <div class="task-stat"><div class="task-stat-value">97</div><div class="task-stat-label">Reputation Mgmt (Joel)</div></div>
       </div>
     </div>
-    <p class="sub-text">Joel and Apprile kept the communication channels running &mdash; from GYDB conversations and inbox triage to monitoring Google reviews.</p>
+    <p class="sub-text reveal">Joel and Apprile kept the communication channels running &mdash; from GYDB conversations and inbox triage to Google reviews.</p>
   </div>
 </section>
 
-<!-- SLIDE 10: Graphic Design & Video Editing -->
-<section class="slide" style="background: linear-gradient(135deg, #11998e 0%, #0f3460 100%);">
-  <div class="circle-deco" style="width:400px;height:400px;background:#38ef7d;bottom:-150px;right:-150px;"></div>
+<!-- SLIDE 10: Graphic Design & Video -->
+<section class="slide" data-bg="linear-gradient(135deg, #11998e 0%, #0f3460 100%)">
+  <div class="float-circle" style="width:380px;height:380px;background:#38ef7d;bottom:-120px;right:-120px;"></div>
   <div class="slide-inner">
-    <p class="eyebrow">Graphic Design &amp; Video Editing</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Graphic Design &amp; Video</p>
+    <div class="eq-bars reveal" style="height:35px;">
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+    <div class="task-card reveal">
       <div class="task-title">Visual Content Creation</div>
       <div class="task-who">Rina Sismundo</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">400</div><div class="task-stat-label">Graphics &amp; Designs Created</div></div>
-        <div class="task-stat"><div class="task-stat-value">148</div><div class="task-stat-label">Videos Edited &amp; Produced</div></div>
+        <div class="task-stat"><div class="task-stat-value">400</div><div class="task-stat-label">Graphics &amp; Designs</div></div>
+        <div class="task-stat"><div class="task-stat-value">148</div><div class="task-stat-label">Videos Produced</div></div>
       </div>
     </div>
-    <p class="sub-text">From Canva flyers and email headers to YouTube videos and social media reels &mdash; Rina designed the visual identity of the brand all year.</p>
+    <p class="sub-text reveal">From Canva flyers and email headers to YouTube videos and social media reels &mdash; Rina designed the visual identity of the brand.</p>
   </div>
 </section>
 
-<!-- SLIDE 11: Marketing Campaigns -->
-<section class="slide" style="background: linear-gradient(135deg, #e94560 0%, #f38181 50%, #2d1b69 100%);">
+<!-- SLIDE 11: Marketing -->
+<section class="slide" data-bg="linear-gradient(135deg, #e94560 0%, #f38181 50%, #2d1b69 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">Email Marketing &amp; Social Media</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Email Marketing &amp; Social</p>
+    <div class="task-card reveal">
       <div class="task-title">Marketing Campaigns</div>
       <div class="task-who">Rina Sismundo</div>
       <div class="task-stats three">
-        <div class="task-stat"><div class="task-stat-value">206</div><div class="task-stat-label">Email Campaigns Blasted</div></div>
-        <div class="task-stat"><div class="task-stat-value">201</div><div class="task-stat-label">Email Content Pieces Created</div></div>
-        <div class="task-stat"><div class="task-stat-value">66</div><div class="task-stat-label">Social Media Posts</div></div>
+        <div class="task-stat"><div class="task-stat-value">206</div><div class="task-stat-label">Email Blasts</div></div>
+        <div class="task-stat"><div class="task-stat-value">201</div><div class="task-stat-label">Email Content</div></div>
+        <div class="task-stat"><div class="task-stat-value">66</div><div class="task-stat-label">Social Posts</div></div>
       </div>
     </div>
-    <p class="sub-text">Rina ran the email marketing engine &mdash; writing, designing, and blasting 206 campaigns while keeping social media active.</p>
+    <p class="sub-text reveal">Rina ran the email marketing engine &mdash; writing, designing, and blasting 206 campaigns while keeping social media active.</p>
   </div>
 </section>
 
-<!-- SLIDE 12: Events, Website & Automation -->
-<section class="slide" style="background: linear-gradient(135deg, #533483 0%, #11998e 100%);">
+<!-- SLIDE 12: Events & Automation -->
+<section class="slide" data-bg="linear-gradient(135deg, #533483 0%, #11998e 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">Events, Website &amp; Automation</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">Events &amp; Automation</p>
+    <div class="task-card reveal">
       <div class="task-title">Event Management &amp; Systems</div>
       <div class="task-who">Rina Sismundo</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">217</div><div class="task-stat-label">Event Tasks Managed</div></div>
+        <div class="task-stat"><div class="task-stat-value">217</div><div class="task-stat-label">Event Tasks</div></div>
         <div class="task-stat"><div class="task-stat-value">76</div><div class="task-stat-label">Website Updates</div></div>
-        <div class="task-stat"><div class="task-stat-value">58</div><div class="task-stat-label">Automations &amp; Pipelines Built</div></div>
-        <div class="task-stat"><div class="task-stat-value">43</div><div class="task-stat-label">Forms Created / Updated</div></div>
+        <div class="task-stat"><div class="task-stat-value">58</div><div class="task-stat-label">Automations Built</div></div>
+        <div class="task-stat"><div class="task-stat-value">43</div><div class="task-stat-label">Forms Created</div></div>
       </div>
     </div>
-    <p class="sub-text">From webinar setups and seminar forms to GHL automations and GYDB website updates &mdash; Rina kept the systems running behind the scenes.</p>
+    <p class="sub-text reveal">From webinar setups and seminar forms to GHL automations and GYDB website updates &mdash; Rina kept the systems running.</p>
   </div>
 </section>
 
-<!-- SLIDE 13: WellCare & T65 Outreach -->
-<section class="slide" style="background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%);">
+<!-- SLIDE 13: WellCare & T65 -->
+<section class="slide" data-bg="linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">WellCare Sorting &amp; T65 Outreach</p>
-    <div class="task-card">
+    <p class="eyebrow reveal">WellCare &amp; T65 Outreach</p>
+    <div class="task-card reveal">
       <div class="task-title">Outbound Campaigns</div>
       <div class="task-who">King Lozano</div>
       <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">158</div><div class="task-stat-label">WellCare Lead Sorting Sessions</div></div>
+        <div class="task-stat"><div class="task-stat-value">158</div><div class="task-stat-label">WellCare Sorting Sessions</div></div>
         <div class="task-stat"><div class="task-stat-value">132</div><div class="task-stat-label">T65 Calling Sessions</div></div>
       </div>
     </div>
-    <p class="sub-text">King sorted WellCare leads and ran T65 outreach calls throughout the year &mdash; keeping the dialer campaigns alive and agents connected to prospects.</p>
+    <p class="sub-text reveal">King sorted WellCare leads and ran T65 outreach calls &mdash; keeping the dialer campaigns alive and agents connected to prospects.</p>
   </div>
 </section>
 
 <!-- SLIDE 14: Top Accomplishments -->
-<section class="slide" style="background: linear-gradient(135deg, #e94560 0%, #533483 50%, #0f3460 100%);">
+<section class="slide" data-bg="linear-gradient(135deg, #e94560 0%, #533483 50%, #0f3460 100%)">
   <div class="slide-inner">
-    <p class="eyebrow">Top Team Accomplishments</p>
-    <p class="big-label">By the Numbers</p>
+    <p class="eyebrow reveal">Top Team Accomplishments</p>
+    <p class="big-label reveal">By the Numbers</p>
     <ul class="top-list">
       <li><span class="rank">1</span><span class="item-name">Salesforce Leads Dispositioned</span><span class="item-value">16,610</span></li>
-      <li><span class="rank">2</span><span class="item-name">Medicare Helper Contacts Updated</span><span class="item-value">11,497</span></li>
+      <li><span class="rank">2</span><span class="item-name">Medicare Helper Contacts</span><span class="item-value">11,497</span></li>
       <li><span class="rank">3</span><span class="item-name">Five9 Contacts Uploaded</span><span class="item-value">8,763</span></li>
       <li><span class="rank">4</span><span class="item-name">Duplicates Merged</span><span class="item-value">1,878</span></li>
-      <li><span class="rank">5</span><span class="item-name">Applications Tracked &amp; Verified</span><span class="item-value">1,350</span></li>
-      <li><span class="rank">6</span><span class="item-name">Appointments Set (Campaign)</span><span class="item-value">472</span></li>
-      <li><span class="rank">7</span><span class="item-name">Graphics &amp; Designs Created</span><span class="item-value">400</span></li>
-      <li><span class="rank">8</span><span class="item-name">MedSupp Quotes Generated</span><span class="item-value">464</span></li>
-      <li><span class="rank">9</span><span class="item-name">Email Campaigns Blasted</span><span class="item-value">206</span></li>
+      <li><span class="rank">5</span><span class="item-name">Applications Tracked</span><span class="item-value">1,350</span></li>
+      <li><span class="rank">6</span><span class="item-name">Appointments Set</span><span class="item-value">472</span></li>
+      <li><span class="rank">7</span><span class="item-name">MedSupp Quotes</span><span class="item-value">464</span></li>
+      <li><span class="rank">8</span><span class="item-name">Graphics Created</span><span class="item-value">400</span></li>
+      <li><span class="rank">9</span><span class="item-name">Email Campaigns</span><span class="item-value">206</span></li>
       <li><span class="rank">10</span><span class="item-name">Deals Sold</span><span class="item-value">94</span></li>
     </ul>
   </div>
 </section>
 
 <!-- SLIDE 15: Closing -->
-<section class="slide" style="background: linear-gradient(135deg, #121212 0%, #1DB954 100%);">
-  <div class="circle-deco" style="width:600px;height:600px;background:#1DB954;top:-200px;left:-200px;"></div>
-  <div class="circle-deco" style="width:300px;height:300px;background:#fff;bottom:-100px;right:-100px;"></div>
+<section class="slide" data-bg="linear-gradient(135deg, #121212 0%, #1DB954 100%)" data-confetti="true">
+  <div class="float-circle" style="width:500px;height:500px;background:var(--green);top:-160px;left:-160px;"></div>
+  <div class="float-circle" style="width:250px;height:250px;background:#fff;bottom:-80px;right:-80px;animation-delay:-5s;"></div>
   <div class="slide-inner">
-    <div class="logo-mark">GY VIRTUAL SUPPORT</div>
-    <p class="big-label" style="font-size:clamp(34px,8vw,54px);">That's a wrap<br>on 2026.</p>
-    <p class="sub-text" style="margin-top:24px;">7 people. 8,274 hours. 16,610 leads dispositioned. 472 appointments set. 94 deals closed. 400 designs created. Here's to making 2027 even bigger.</p>
+    <div class="logo-mark reveal">GY VIRTUAL SUPPORT</div>
+    <div class="ring-wrap reveal">
+      <svg viewBox="0 0 170 170"><circle class="ring-bg" cx="85" cy="85" r="80"/><circle class="ring-fill" cx="85" cy="85" r="80"/></svg>
+      <div class="ring-label"><div class="ring-number">2026</div><div class="ring-text">Complete</div></div>
+    </div>
+    <p class="big-label reveal" style="font-size:clamp(30px,7vw,48px);">That's a wrap.</p>
+    <p class="sub-text reveal" style="margin-top:20px;">7 people. 8,274 hours. 16,610 leads dispositioned. 472 appointments set. 94 deals closed. 400 designs created. Here's to making 2027 even bigger.</p>
   </div>
 </section>
 
+</div><!-- /slides-wrap -->
+
 <script>
 (function() {
-  const slides = document.querySelectorAll('.slide');
-  const progress = document.getElementById('progress');
-  const navDots = document.getElementById('navDots');
-  slides.forEach((_, i) => { const d = document.createElement('button'); d.className = 'nav-dot'; d.setAttribute('aria-label', 'Go to slide ' + (i+1)); d.addEventListener('click', () => slides[i].scrollIntoView({behavior:'smooth'})); navDots.appendChild(d); });
-  const dots = navDots.querySelectorAll('.nav-dot');
-  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); const idx = Array.from(slides).indexOf(e.target); dots.forEach((d,i) => d.classList.toggle('active', i===idx)); progress.style.width = ((idx+1)/slides.length*100)+'%'; } }); }, {threshold:.45});
-  slides.forEach(s => obs.observe(s));
-  function animateCounters(slide) { slide.querySelectorAll('.big-number,.stat-value,.task-stat-value,.item-value,.hours-val').forEach(el => { if (el.dataset.a) return; const raw = el.textContent.replace(/[^0-9]/g,''); const target = parseInt(raw,10); if (isNaN(target)||target===0) return; el.dataset.a='1'; const finalText = el.textContent; const dur=1200; const st=performance.now(); function tick(now){const p=Math.min((now-st)/dur,1); const ease=1-Math.pow(1-p,3); const cur=Math.round(target*ease); el.textContent=finalText.replace(target.toLocaleString('en-US'),cur.toLocaleString('en-US')); if(p<1) requestAnimationFrame(tick); else el.textContent=finalText;} requestAnimationFrame(tick); }); }
-  const co = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) animateCounters(e.target); }); }, {threshold:.45});
-  slides.forEach(s => co.observe(s));
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  let transitioning = false;
+
+  // Build story progress segments
+  const sp = document.getElementById('storyProgress');
+  slides.forEach(() => {
+    const seg = document.createElement('div');
+    seg.className = 'story-seg';
+    seg.innerHTML = '<div class="story-seg-fill"></div>';
+    sp.appendChild(seg);
+  });
+  const segs = Array.from(sp.querySelectorAll('.story-seg'));
+
+  function updateProgress() {
+    segs.forEach((s, i) => {
+      s.classList.remove('done', 'active');
+      if (i < current) s.classList.add('done');
+      else if (i === current) s.classList.add('active');
+    });
+  }
+
+  function goTo(idx, direction) {
+    if (idx < 0 || idx >= total || idx === current || transitioning) return;
+    transitioning = true;
+    const prev = slides[current];
+    const next = slides[idx];
+    const dir = direction || (idx > current ? 'right' : 'left');
+
+    // Reset animations on next slide
+    next.querySelectorAll('.reveal, .num-pop, .top-list li').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight; // reflow
+      el.style.animation = '';
+    });
+
+    prev.classList.remove('active');
+    prev.classList.add(dir === 'right' ? 'exit-left' : 'exit-right');
+
+    next.classList.remove('exit-left', 'exit-right', 'enter-left', 'enter-right');
+    next.classList.add('active');
+
+    current = idx;
+    updateProgress();
+
+    // Confetti
+    if (next.dataset.confetti === 'true') fireConfetti();
+
+    // Counter animation
+    animateCounters(next);
+
+    setTimeout(() => {
+      prev.classList.remove('exit-left', 'exit-right');
+      transitioning = false;
+    }, 450);
+  }
+
+  // Set initial background
+  slides.forEach(s => { s.style.background = s.dataset.bg; });
+  updateProgress();
+  animateCounters(slides[0]);
+
+  // Tap navigation
+  document.getElementById('tapRight').addEventListener('click', () => goTo(current + 1, 'right'));
+  document.getElementById('tapLeft').addEventListener('click', () => goTo(current - 1, 'left'));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1, 'right'); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1, 'left'); }
+  });
+
+  // Swipe detection
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      if (dx < 0) goTo(current + 1, 'right');
+      else goTo(current - 1, 'left');
+    }
+  }, { passive: true });
+
+  // Mouse wheel
+  let wheelTimeout;
+  document.addEventListener('wheel', e => {
+    e.preventDefault();
+    clearTimeout(wheelTimeout);
+    wheelTimeout = setTimeout(() => {
+      if (e.deltaY > 0) goTo(current + 1, 'right');
+      else goTo(current - 1, 'left');
+    }, 60);
+  }, { passive: false });
+
+  // Counter animation
+  function animateCounters(slide) {
+    slide.querySelectorAll('.big-number,.task-stat-value,.item-value,.hours-val').forEach(el => {
+      if (el.dataset.animated) return;
+      const raw = el.textContent.replace(/[^0-9]/g, '');
+      const target = parseInt(raw, 10);
+      if (isNaN(target) || target === 0) return;
+      el.dataset.animated = '1';
+      const finalText = el.textContent;
+      const dur = 1400;
+      const st = performance.now();
+      function tick(now) {
+        const p = Math.min((now - st) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 4);
+        const cur = Math.round(target * ease);
+        el.textContent = finalText.replace(target.toLocaleString('en-US'), cur.toLocaleString('en-US'));
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = finalText;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // Confetti
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let confettiPieces = [];
+  let confettiRunning = false;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function fireConfetti() {
+    confettiPieces = [];
+    const colors = ['#1DB954', '#e94560', '#533483', '#38ef7d', '#f38181', '#fff', '#FFD700'];
+    for (let i = 0; i < 120; i++) {
+      confettiPieces.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2 + Math.random() * 4,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 10,
+        opacity: 1
+      });
+    }
+    if (!confettiRunning) {
+      confettiRunning = true;
+      animateConfetti();
+    }
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = 0;
+    confettiPieces.forEach(p => {
+      if (p.opacity <= 0) return;
+      alive++;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.rot += p.rotSpeed;
+      if (p.y > canvas.height + 20) { p.opacity = 0; return; }
+      if (p.y > canvas.height * 0.7) p.opacity -= 0.02;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (alive > 0) requestAnimationFrame(animateConfetti);
+    else { confettiRunning = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
 })();
 </script>
 </body>
