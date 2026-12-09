@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Wrapped-inspired palette — bold gradients, dark backgrounds */
   --bg-black: #121212;
   --green-primary: #1DB954;
   --green-dark: #169c46;
@@ -24,51 +23,13 @@
   --slide-10: linear-gradient(135deg, #121212 0%, #1DB954 100%);
   --font-display: 'Outfit', sans-serif;
   --font-body: 'DM Sans', sans-serif;
-  /* Layout: full-screen vertical scroll-snap slides */
 }
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  scroll-snap-type: y mandatory;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-body);
-  background: var(--bg-black);
-  color: #fff;
-  -webkit-font-smoothing: antialiased;
-}
-
-.slide {
-  min-height: 100vh;
-  min-height: 100dvh;
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-}
-
-.slide-inner {
-  max-width: 520px;
-  width: 100%;
-  z-index: 2;
-  position: relative;
-}
-
-/* Animated entrance */
-.slide-inner > * {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
+html { scroll-snap-type: y mandatory; overflow-y: auto; scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg-black); color: #fff; -webkit-font-smoothing: antialiased; }
+.slide { min-height: 100vh; min-height: 100dvh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; position: relative; overflow: hidden; text-align: center; }
+.slide-inner { max-width: 520px; width: 100%; z-index: 2; position: relative; }
+.slide-inner > * { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .slide.visible .slide-inner > * { opacity: 1; transform: translateY(0); }
 .slide.visible .slide-inner > *:nth-child(2) { transition-delay: 0.15s; }
 .slide.visible .slide-inner > *:nth-child(3) { transition-delay: 0.3s; }
@@ -76,625 +37,66 @@ body {
 .slide.visible .slide-inner > *:nth-child(5) { transition-delay: 0.6s; }
 .slide.visible .slide-inner > *:nth-child(6) { transition-delay: 0.75s; }
 .slide.visible .slide-inner > *:nth-child(7) { transition-delay: 0.9s; }
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  opacity: 0.8;
-  margin-bottom: 12px;
-}
-
-.big-number {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(64px, 15vw, 120px);
-  line-height: 1;
-  margin: 8px 0;
-  text-wrap: balance;
-}
-
-.big-label {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(28px, 6vw, 48px);
-  line-height: 1.15;
-  margin: 8px 0;
-  text-wrap: balance;
-}
-
-.sub-text {
-  font-size: 16px;
-  line-height: 1.5;
-  opacity: 0.85;
-  margin-top: 16px;
-  max-width: 400px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.stat-row {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 24px;
-  flex-wrap: wrap;
-}
-
-.stat-item {
-  text-align: center;
-}
-
-.stat-value {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(32px, 8vw, 56px);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  font-size: 13px;
-  opacity: 0.7;
-  margin-top: 4px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 500;
-}
-
-/* Person card */
-.person-card {
-  background: rgba(255,255,255,0.08);
-  border-radius: 20px;
-  padding: 28px 24px;
-  margin-top: 20px;
-  backdrop-filter: blur(10px);
-  text-align: left;
-}
-
-.person-name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
-  margin-bottom: 4px;
-}
-
-.person-role {
-  font-size: 13px;
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 16px;
-}
-
-.person-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.person-stat {
-  background: rgba(255,255,255,0.06);
-  border-radius: 12px;
-  padding: 14px;
-}
-
-.person-stat-value {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 28px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.person-stat-label {
-  font-size: 11px;
-  opacity: 0.6;
-  margin-top: 4px;
-  line-height: 1.3;
-}
-
-/* Top list */
-.top-list {
-  text-align: left;
-  margin-top: 20px;
-  list-style: none;
-}
-
-.top-list li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
+.eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px; }
+.big-number { font-family: var(--font-display); font-weight: 900; font-size: clamp(64px, 15vw, 120px); line-height: 1; margin: 8px 0; text-wrap: balance; }
+.big-label { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 6vw, 48px); line-height: 1.15; margin: 8px 0; text-wrap: balance; }
+.sub-text { font-size: 16px; line-height: 1.5; opacity: 0.85; margin-top: 16px; max-width: 400px; margin-left: auto; margin-right: auto; }
+.stat-row { display: flex; justify-content: center; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-value { font-family: var(--font-display); font-weight: 900; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 13px; opacity: 0.7; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+.person-card { background: rgba(255,255,255,0.08); border-radius: 20px; padding: 28px 24px; margin-top: 20px; backdrop-filter: blur(10px); text-align: left; }
+.person-name { font-family: var(--font-display); font-weight: 900; font-size: 24px; margin-bottom: 4px; }
+.person-role { font-size: 13px; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.person-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.person-stat { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 14px; }
+.person-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.person-stat-label { font-size: 11px; opacity: 0.6; margin-top: 4px; line-height: 1.3; }
+.top-list { text-align: left; margin-top: 20px; list-style: none; }
+.top-list li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .top-list li:last-child { border-bottom: none; }
-
-.rank {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 28px;
-  min-width: 36px;
-  opacity: 0.4;
-  font-variant-numeric: tabular-nums;
-}
-
-.top-list .item-name {
-  font-weight: 700;
-  font-size: 16px;
-  flex: 1;
-}
-
-.top-list .item-value {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 18px;
-  opacity: 0.8;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Scroll indicator */
-.scroll-hint {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  opacity: 0.5;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
-}
-
+.rank { font-family: var(--font-display); font-weight: 900; font-size: 28px; min-width: 36px; opacity: 0.4; font-variant-numeric: tabular-nums; }
+.top-list .item-name { font-weight: 700; font-size: 16px; flex: 1; }
+.top-list .item-value { font-family: var(--font-display); font-weight: 700; font-size: 18px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0.5; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
 .scroll-hint svg { width: 20px; height: 20px; }
-
-/* Progress bar */
-.progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: var(--green-primary);
-  z-index: 100;
-  transition: width 0.3s ease;
-  border-radius: 0 2px 2px 0;
-}
-
-/* Nav dots */
-.nav-dots {
-  position: fixed;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  z-index: 100;
-}
-
-.nav-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  cursor: pointer;
-  transition: background 0.3s, transform 0.3s;
-  border: none;
-  padding: 0;
-}
-
-.nav-dot.active {
-  background: #fff;
-  transform: scale(1.4);
-}
-
-/* Bar chart */
-.bar-chart {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 6px;
-  height: 140px;
-  margin-top: 24px;
-}
-
-.bar-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  flex: 1;
-  max-width: 36px;
-}
-
-.bar {
-  width: 100%;
-  border-radius: 4px 4px 0 0;
-  background: rgba(255,255,255,0.3);
-  transition: height 1s ease;
-  min-height: 4px;
-}
-
-.slide.visible .bar { background: rgba(255,255,255,0.7); }
-
-.bar-label {
-  font-size: 10px;
-  opacity: 0.5;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Final slide logo */
-.logo-mark {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 20px;
-  letter-spacing: 3px;
-  opacity: 0.6;
-  margin-bottom: 24px;
-}
-
-/* Circle decoration */
-.circle-deco {
-  position: absolute;
-  border-radius: 50%;
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-@media (max-width: 480px) {
-  .stat-row { gap: 20px; }
-  .person-stats { grid-template-columns: 1fr; }
-  .nav-dots { right: 8px; gap: 8px; }
-  .nav-dot { width: 6px; height: 6px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide-inner > * { opacity: 1; transform: none; transition: none; }
-  .scroll-hint { animation: none; }
-  html { scroll-behavior: auto; }
-  .bar { transition: none; }
-}
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--green-primary); z-index: 100; transition: width 0.3s ease; border-radius: 0 2px 2px 0; }
+.nav-dots { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: background 0.3s, transform 0.3s; border: none; padding: 0; }
+.nav-dot.active { background: #fff; transform: scale(1.4); }
+.logo-mark { font-family: var(--font-display); font-weight: 900; font-size: 20px; letter-spacing: 3px; opacity: 0.6; margin-bottom: 24px; }
+.circle-deco { position: absolute; border-radius: 50%; opacity: 0.08; pointer-events: none; }
+@media (max-width: 480px) { .stat-row { gap: 20px; } .person-stats { grid-template-columns: 1fr; } .nav-dots { right: 8px; gap: 8px; } .nav-dot { width: 6px; height: 6px; } }
+@media (prefers-reduced-motion: reduce) { .slide-inner > * { opacity: 1; transform: none; transition: none; } .scroll-hint { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-
 <div class="progress-bar" id="progress"></div>
 <nav class="nav-dots" id="navDots"></nav>
-
-<!-- SLIDE 1: Intro -->
-<section class="slide" style="background: var(--slide-1);">
-  <div class="circle-deco" style="width:400px;height:400px;background:#1DB954;top:-100px;right:-100px;"></div>
-  <div class="circle-deco" style="width:250px;height:250px;background:#e94560;bottom:-60px;left:-60px;"></div>
-  <div class="slide-inner">
-    <p class="eyebrow">GY Virtual Support</p>
-    <p class="big-label" style="font-size:clamp(40px,10vw,72px);">Your 2026<br>Wrapped</p>
-    <p class="sub-text">January &ndash; November 2026<br>It's been an incredible year. Let's look back at what the team accomplished.</p>
-  </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-  </div>
-</section>
-
-<!-- SLIDE 2: Total Hours -->
-<section class="slide" style="background: var(--slide-2);">
-  <div class="circle-deco" style="width:500px;height:500px;background:#38ef7d;top:-200px;left:-200px;"></div>
-  <div class="slide-inner">
-    <p class="eyebrow">Total Hours Rendered</p>
-    <p class="big-number">5,253</p>
-    <p class="big-label">hours of work</p>
-    <p class="sub-text">That's the equivalent of 2.5 full-time employees working every single day of the year. The grind never stopped.</p>
-  </div>
-</section>
-
-<!-- SLIDE 3: Team Size & Months -->
-<section class="slide" style="background: var(--slide-3);">
-  <div class="circle-deco" style="width:350px;height:350px;background:#fff;bottom:-100px;right:-100px;"></div>
-  <div class="slide-inner">
-    <p class="eyebrow">Your Squad</p>
-    <p class="big-number">5</p>
-    <p class="big-label">team members</p>
-    <div class="stat-row">
-      <div class="stat-item">
-        <div class="stat-value">11</div>
-        <div class="stat-label">Months Active</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-value">48</div>
-        <div class="stat-label">Weeks Logged</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SLIDE 4: King Lozano -->
-<section class="slide" style="background: var(--slide-4);">
-  <div class="slide-inner">
-    <p class="eyebrow">Top Hours Contributor</p>
-    <div class="person-card">
-      <div class="person-name">King Lozano</div>
-      <div class="person-role">Data Management &amp; Outreach Lead</div>
-      <div class="person-stats">
-        <div class="person-stat">
-          <div class="person-stat-value">1,880</div>
-          <div class="person-stat-label">Total Hours</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">11,497</div>
-          <div class="person-stat-label">Salesforce Leads Updated</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">8,763</div>
-          <div class="person-stat-label">Helper Contacts Updated</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">520</div>
-          <div class="person-stat-label">Hours on T65 Calls</div>
-        </div>
-      </div>
-    </div>
-    <p class="sub-text">King's #1 task? Sorting WellCare leads &mdash; 158 sessions of it. That's dedication.</p>
-  </div>
-</section>
-
-<!-- SLIDE 5: Joel Presincula -->
-<section class="slide" style="background: var(--slide-5);">
-  <div class="slide-inner">
-    <p class="eyebrow">The All-Rounder</p>
-    <div class="person-card">
-      <div class="person-name">Joel Presincula</div>
-      <div class="person-role">Admin &amp; Reputation Management</div>
-      <div class="person-stats">
-        <div class="person-stat">
-          <div class="person-stat-value">1,911</div>
-          <div class="person-stat-label">Total Hours</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">1,342</div>
-          <div class="person-stat-label">Pending Apps Tracked</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">996</div>
-          <div class="person-stat-label">Duplicates Merged</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">444</div>
-          <div class="person-stat-label">Google Reviews Gathered</div>
-        </div>
-      </div>
-    </div>
-    <p class="sub-text">Joel also attended 801 client conversations and updated 199 pipeline appointments.</p>
-  </div>
-</section>
-
-<!-- SLIDE 6: Rey Anthony -->
-<section class="slide" style="background: var(--slide-6);">
-  <div class="slide-inner">
-    <p class="eyebrow">The Quote Machine</p>
-    <div class="person-card">
-      <div class="person-name">Rey Anthony Fetizanan</div>
-      <div class="person-role">Sales Support &amp; Med Supp Specialist</div>
-      <div class="person-stats">
-        <div class="person-stat">
-          <div class="person-stat-value">905</div>
-          <div class="person-stat-label">Total Hours</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">464</div>
-          <div class="person-stat-label">Quotes Generated</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">1,639</div>
-          <div class="person-stat-label">Medsupp Leads Updated</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">924</div>
-          <div class="person-stat-label">Applications Verified</div>
-        </div>
-      </div>
-    </div>
-    <p class="sub-text">Rey converted 92 leads into appointments and verified nearly a thousand applications.</p>
-  </div>
-</section>
-
-<!-- SLIDE 7: Apprile Navarro -->
-<section class="slide" style="background: var(--slide-7);">
-  <div class="slide-inner">
-    <p class="eyebrow">Conversation Champion</p>
-    <div class="person-card">
-      <div class="person-name">Apprile Navarro</div>
-      <div class="person-role">Client Communications &amp; Data Cleanup</div>
-      <div class="person-stats">
-        <div class="person-stat">
-          <div class="person-stat-value">504</div>
-          <div class="person-stat-label">Total Hours</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">1,680</div>
-          <div class="person-stat-label">Duplicates Merged</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">276</div>
-          <div class="person-stat-label">Client Conversations</div>
-        </div>
-        <div class="person-stat">
-          <div class="person-stat-value">51</div>
-          <div class="person-stat-label">Google Reviews</div>
-        </div>
-      </div>
-    </div>
-    <p class="sub-text">Apprile also updated 67 pipeline appointments and kept email and SMS communications sorted.</p>
-  </div>
-</section>
-
-<!-- SLIDE 8: Rina -->
-<section class="slide" style="background: var(--slide-8);">
-  <div class="slide-inner">
-    <p class="eyebrow">The Specialist</p>
-    <div class="person-card">
-      <div class="person-name">Rina</div>
-      <div class="person-role">Med Supp Underwriting Support</div>
-      <div class="person-stats">
-        <div class="person-stat" style="grid-column: 1 / -1;">
-          <div class="person-stat-value">53</div>
-          <div class="person-stat-label">Total Hours</div>
-        </div>
-      </div>
-    </div>
-    <p class="sub-text">Rina supported agents Ted S, John C, and Josh M through specialized Med Supp underwriting ride-alongs and client needs assessments.</p>
-  </div>
-</section>
-
-<!-- SLIDE 9: Monthly Breakdown -->
-<section class="slide" style="background: var(--slide-9);">
-  <div class="slide-inner">
-    <p class="eyebrow">King's Monthly Grind</p>
-    <p class="big-label">Hours by Month</p>
-    <div class="bar-chart" id="barChart">
-      <div class="bar-col"><div class="bar" data-h="160"></div><div class="bar-label">Jan</div></div>
-      <div class="bar-col"><div class="bar" data-h="168"></div><div class="bar-label">Feb</div></div>
-      <div class="bar-col"><div class="bar" data-h="176"></div><div class="bar-label">Mar</div></div>
-      <div class="bar-col"><div class="bar" data-h="168"></div><div class="bar-label">Apr</div></div>
-      <div class="bar-col"><div class="bar" data-h="160"></div><div class="bar-label">May</div></div>
-      <div class="bar-col"><div class="bar" data-h="177"></div><div class="bar-label">Jun</div></div>
-      <div class="bar-col"><div class="bar" data-h="178"></div><div class="bar-label">Jul</div></div>
-      <div class="bar-col"><div class="bar" data-h="168"></div><div class="bar-label">Aug</div></div>
-      <div class="bar-col"><div class="bar" data-h="169"></div><div class="bar-label">Sep</div></div>
-      <div class="bar-col"><div class="bar" data-h="176"></div><div class="bar-label">Oct</div></div>
-      <div class="bar-col"><div class="bar" data-h="156"></div><div class="bar-label">Nov</div></div>
-    </div>
-    <p class="sub-text">King clocked in every single month. July was the peak at 178 hours.</p>
-  </div>
-</section>
-
-<!-- SLIDE 10: Team Highlights -->
-<section class="slide" style="background: var(--slide-4);">
-  <div class="slide-inner">
-    <p class="eyebrow">Top Team Accomplishments</p>
-    <p class="big-label">By the Numbers</p>
-    <ul class="top-list">
-      <li><span class="rank">1</span><span class="item-name">Salesforce Leads Dispositioned</span><span class="item-value">20K+</span></li>
-      <li><span class="rank">2</span><span class="item-name">Helper Contacts Updated</span><span class="item-value">8,763</span></li>
-      <li><span class="rank">3</span><span class="item-name">Duplicates Merged</span><span class="item-value">2,676</span></li>
-      <li><span class="rank">4</span><span class="item-name">Client Conversations</span><span class="item-value">1,077</span></li>
-      <li><span class="rank">5</span><span class="item-name">Google Reviews Gathered</span><span class="item-value">495</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- SLIDE 11: Closing -->
-<section class="slide" style="background: var(--slide-10);">
-  <div class="circle-deco" style="width:600px;height:600px;background:#1DB954;top:-200px;left:-200px;"></div>
-  <div class="circle-deco" style="width:300px;height:300px;background:#fff;bottom:-100px;right:-100px;"></div>
-  <div class="slide-inner">
-    <div class="logo-mark">GY VIRTUAL SUPPORT</div>
-    <p class="big-label" style="font-size:clamp(36px,8vw,56px);">That's a wrap<br>on 2026.</p>
-    <p class="sub-text" style="margin-top:24px;">5 people. 5,253 hours. Thousands of leads, conversations, and reviews. Here's to making 2027 even bigger.</p>
-    <p style="margin-top:40px;opacity:0.4;font-size:13px;letter-spacing:1px;">JANUARY &ndash; NOVEMBER 2026</p>
-  </div>
-</section>
-
+<section class="slide" style="background: var(--slide-1);"><div class="circle-deco" style="width:400px;height:400px;background:#1DB954;top:-100px;right:-100px;"></div><div class="circle-deco" style="width:250px;height:250px;background:#e94560;bottom:-60px;left:-60px;"></div><div class="slide-inner"><p class="eyebrow">GY Virtual Support</p><p class="big-label" style="font-size:clamp(40px,10vw,72px);">Your 2026<br>Wrapped</p><p class="sub-text">January &ndash; November 2026<br>It's been an incredible year. Let's look back at what the team accomplished.</p></div><div class="scroll-hint"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div></section>
+<section class="slide" style="background: var(--slide-2);"><div class="circle-deco" style="width:500px;height:500px;background:#38ef7d;top:-200px;left:-200px;"></div><div class="slide-inner"><p class="eyebrow">Salesforce Leads Dispositioned</p><p class="big-number">20K+</p><p class="big-label">leads processed</p><p class="sub-text">Your team moved through thousands of Salesforce dispositions this year. The pipeline never stopped flowing.</p></div></section>
+<section class="slide" style="background: var(--slide-3);"><div class="circle-deco" style="width:350px;height:350px;background:#fff;bottom:-100px;right:-100px;"></div><div class="slide-inner"><p class="eyebrow">Your Squad</p><p class="big-number">5</p><p class="big-label">team members</p><div class="stat-row"><div class="stat-item"><div class="stat-value">11</div><div class="stat-label">Months Active</div></div><div class="stat-item"><div class="stat-value">48</div><div class="stat-label">Weeks of Reports</div></div></div></div></section>
+<section class="slide" style="background: var(--slide-4);"><div class="slide-inner"><p class="eyebrow">The Data Powerhouse</p><div class="person-card"><div class="person-name">King Lozano</div><div class="person-role">Data Management &amp; Outreach Lead</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">11,497</div><div class="person-stat-label">Salesforce Leads Updated</div></div><div class="person-stat"><div class="person-stat-value">8,763</div><div class="person-stat-label">Helper Contacts Updated</div></div><div class="person-stat"><div class="person-stat-value">158</div><div class="person-stat-label">WellCare Sorting Sessions</div></div><div class="person-stat"><div class="person-stat-value">132</div><div class="person-stat-label">T65 Calling Sessions</div></div></div></div><p class="sub-text">King's #1 task? Sorting WellCare leads &mdash; 158 sessions of it. That's dedication.</p></div></section>
+<section class="slide" style="background: var(--slide-5);"><div class="slide-inner"><p class="eyebrow">The All-Rounder</p><div class="person-card"><div class="person-name">Joel Presincula</div><div class="person-role">Admin &amp; Reputation Management</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">1,342</div><div class="person-stat-label">Pending Apps Tracked</div></div><div class="person-stat"><div class="person-stat-value">996</div><div class="person-stat-label">Duplicates Merged</div></div><div class="person-stat"><div class="person-stat-value">444</div><div class="person-stat-label">Google Reviews Gathered</div></div><div class="person-stat"><div class="person-stat-value">801</div><div class="person-stat-label">Client Conversations</div></div></div></div><p class="sub-text">Joel also updated 199 pipeline appointments and kept pending applications in check all year.</p></div></section>
+<section class="slide" style="background: var(--slide-6);"><div class="slide-inner"><p class="eyebrow">The Quote Machine</p><div class="person-card"><div class="person-name">Rey Anthony Fetizanan</div><div class="person-role">Sales Support &amp; Med Supp Specialist</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">464</div><div class="person-stat-label">Quotes Generated</div></div><div class="person-stat"><div class="person-stat-value">1,639</div><div class="person-stat-label">Medsupp Leads Updated</div></div><div class="person-stat"><div class="person-stat-value">924</div><div class="person-stat-label">Applications Verified</div></div></div></div><p class="sub-text">Rey converted 92 leads into appointments and verified nearly a thousand applications.</p></div></section>
+<section class="slide" style="background: var(--slide-7);"><div class="slide-inner"><p class="eyebrow">Conversation Champion</p><div class="person-card"><div class="person-name">Apprile Navarro</div><div class="person-role">Client Communications &amp; Data Cleanup</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">1,680</div><div class="person-stat-label">Duplicates Merged</div></div><div class="person-stat"><div class="person-stat-value">276</div><div class="person-stat-label">Client Conversations</div></div><div class="person-stat"><div class="person-stat-value">51</div><div class="person-stat-label">Google Reviews</div></div></div></div><p class="sub-text">Apprile also updated 67 pipeline appointments and kept email and SMS communications sorted.</p></div></section>
+<section class="slide" style="background: var(--slide-8);"><div class="slide-inner"><p class="eyebrow">The Specialist</p><div class="person-card"><div class="person-name">Rina</div><div class="person-role">Med Supp Underwriting Support</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">3</div><div class="person-stat-label">Agents Supported</div></div><div class="person-stat"><div class="person-stat-value">45</div><div class="person-stat-label">Underwriting Sessions</div></div></div></div><p class="sub-text">Rina supported agents Ted S, John C, and Josh M through specialized Med Supp underwriting ride-alongs and client needs assessments.</p></div></section>
+<section class="slide" style="background: var(--slide-4);"><div class="slide-inner"><p class="eyebrow">Top Team Accomplishments</p><p class="big-label">By the Numbers</p><ul class="top-list"><li><span class="rank">1</span><span class="item-name">Salesforce Leads Dispositioned</span><span class="item-value">20K+</span></li><li><span class="rank">2</span><span class="item-name">Helper Contacts Updated</span><span class="item-value">8,763</span></li><li><span class="rank">3</span><span class="item-name">Duplicates Merged</span><span class="item-value">2,676</span></li><li><span class="rank">4</span><span class="item-name">Pending Apps Tracked</span><span class="item-value">1,342</span></li><li><span class="rank">5</span><span class="item-name">Client Conversations</span><span class="item-value">1,077</span></li><li><span class="rank">6</span><span class="item-name">Applications Verified</span><span class="item-value">924</span></li><li><span class="rank">7</span><span class="item-name">Google Reviews Gathered</span><span class="item-value">495</span></li><li><span class="rank">8</span><span class="item-name">Quotes Generated</span><span class="item-value">464</span></li></ul></div></section>
+<section class="slide" style="background: var(--slide-10);"><div class="circle-deco" style="width:600px;height:600px;background:#1DB954;top:-200px;left:-200px;"></div><div class="circle-deco" style="width:300px;height:300px;background:#fff;bottom:-100px;right:-100px;"></div><div class="slide-inner"><div class="logo-mark">GY VIRTUAL SUPPORT</div><p class="big-label" style="font-size:clamp(36px,8vw,56px);">That's a wrap<br>on 2026.</p><p class="sub-text" style="margin-top:24px;">5 people. 20,000+ leads. 2,676 duplicates merged. 495 Google reviews. Here's to making 2027 even bigger.</p><p style="margin-top:40px;opacity:0.4;font-size:13px;letter-spacing:1px;">JANUARY &ndash; NOVEMBER 2026</p></div></section>
 <script>
 (function() {
   const slides = document.querySelectorAll('.slide');
   const progress = document.getElementById('progress');
   const navDots = document.getElementById('navDots');
-
-  // Create nav dots
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'nav-dot';
-    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-    dot.addEventListener('click', () => {
-      slides[i].scrollIntoView({ behavior: 'smooth' });
-    });
-    navDots.appendChild(dot);
-  });
-
+  slides.forEach((_, i) => { const dot = document.createElement('button'); dot.className = 'nav-dot'; dot.setAttribute('aria-label', 'Go to slide ' + (i + 1)); dot.addEventListener('click', () => { slides[i].scrollIntoView({ behavior: 'smooth' }); }); navDots.appendChild(dot); });
   const dots = navDots.querySelectorAll('.nav-dot');
-
-  // Intersection observer for slide visibility
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-
-        // Update nav dots
-        const idx = Array.from(slides).indexOf(entry.target);
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-
-        // Update progress bar
-        const pct = ((idx + 1) / slides.length) * 100;
-        progress.style.width = pct + '%';
-      }
-    });
-  }, { threshold: 0.5 });
-
+  const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); const idx = Array.from(slides).indexOf(entry.target); dots.forEach((d, i) => d.classList.toggle('active', i === idx)); progress.style.width = ((idx + 1) / slides.length * 100) + '%'; } }); }, { threshold: 0.5 });
   slides.forEach(s => observer.observe(s));
-
-  // Bar chart heights
-  const bars = document.querySelectorAll('.bar[data-h]');
-  const maxH = Math.max(...Array.from(bars).map(b => +b.dataset.h));
-  const chartObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const barsInChart = entry.target.querySelectorAll('.bar[data-h]');
-        barsInChart.forEach(bar => {
-          const pct = (+bar.dataset.h / maxH) * 120;
-          bar.style.height = pct + 'px';
-        });
-      }
-    });
-  }, { threshold: 0.4 });
-
-  const chart = document.getElementById('barChart');
-  if (chart) chartObserver.observe(chart.closest('.slide'));
-
-  // Counter animation
-  function animateCounters(slide) {
-    slide.querySelectorAll('.big-number, .stat-value, .person-stat-value, .item-value').forEach(el => {
-      if (el.dataset.animated) return;
-      const raw = el.textContent.replace(/[^0-9.+K]/g, '');
-      if (raw.includes('K')) return;
-      const target = parseInt(raw, 10);
-      if (isNaN(target) || target === 0) return;
-      el.dataset.animated = '1';
-      const finalText = el.textContent;
-      const duration = 1200;
-      const start = performance.now();
-      function tick(now) {
-        const p = Math.min((now - start) / duration, 1);
-        const ease = 1 - Math.pow(1 - p, 3);
-        const current = Math.round(target * ease);
-        el.textContent = finalText.replace(target.toLocaleString('en-US'), current.toLocaleString('en-US'));
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = finalText;
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) animateCounters(entry.target);
-    });
-  }, { threshold: 0.5 });
-
+  function animateCounters(slide) { slide.querySelectorAll('.big-number, .stat-value, .person-stat-value, .item-value').forEach(el => { if (el.dataset.animated) return; const raw = el.textContent.replace(/[^0-9.+K]/g, ''); if (raw.includes('K')) return; const target = parseInt(raw, 10); if (isNaN(target) || target === 0) return; el.dataset.animated = '1'; const finalText = el.textContent; const duration = 1200; const start = performance.now(); function tick(now) { const p = Math.min((now - start) / duration, 1); const ease = 1 - Math.pow(1 - p, 3); const current = Math.round(target * ease); el.textContent = finalText.replace(target.toLocaleString('en-US'), current.toLocaleString('en-US')); if (p < 1) requestAnimationFrame(tick); else el.textContent = finalText; } requestAnimationFrame(tick); }); }
+  const counterObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) animateCounters(entry.target); }); }, { threshold: 0.5 });
   slides.forEach(s => counterObserver.observe(s));
 })();
 </script>
-
 </body>
 </html>
