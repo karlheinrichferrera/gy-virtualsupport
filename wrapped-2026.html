@@ -4,98 +4,359 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GY Virtual Support 2026 Wrapped</title>
-<meta name="claude:search" content="Spotify Wrapped style year-in-review presentation for GY Virtual Support team accomplishments in 2026. Interactive scrolling slides with animated stats, team member spotlights, and bold colorful gradients.">
+<meta name="claude:search" content="Spotify Wrapped style year-in-review presentation for GY Virtual Support team accomplishments in 2026. Task-based interactive scrolling slides with animated stats covering lead management, data cleanup, application processing, MedSupp sales, marketing, graphic design, video editing, and appointment campaigns.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg-black: #121212;
-  --green-primary: #1DB954;
-  --green-dark: #169c46;
-  --slide-1: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  --slide-2: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);
-  --slide-3: linear-gradient(135deg, #e94560 0%, #533483 100%);
-  --slide-4: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%);
-  --slide-5: linear-gradient(135deg, #533483 0%, #e94560 50%, #f38181 100%);
-  --slide-6: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-  --slide-7: linear-gradient(135deg, #2d1b69 0%, #e94560 100%);
-  --slide-8: linear-gradient(135deg, #0f3460 0%, #533483 100%);
-  --slide-9: linear-gradient(135deg, #e94560 0%, #11998e 100%);
-  --slide-10: linear-gradient(135deg, #121212 0%, #1DB954 100%);
+  --green: #1DB954;
   --font-display: 'Outfit', sans-serif;
   --font-body: 'DM Sans', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-snap-type: y mandatory; overflow-y: auto; scroll-behavior: smooth; }
 body { font-family: var(--font-body); background: var(--bg-black); color: #fff; -webkit-font-smoothing: antialiased; }
-.slide { min-height: 100vh; min-height: 100dvh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; position: relative; overflow: hidden; text-align: center; }
-.slide-inner { max-width: 520px; width: 100%; z-index: 2; position: relative; }
-.slide-inner > * { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+.slide {
+  min-height: 100vh; min-height: 100dvh;
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 24px; position: relative; overflow: hidden; text-align: center;
+}
+.slide-inner { max-width: 540px; width: 100%; z-index: 2; position: relative; }
+.slide-inner > * { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
 .slide.visible .slide-inner > * { opacity: 1; transform: translateY(0); }
-.slide.visible .slide-inner > *:nth-child(2) { transition-delay: 0.15s; }
-.slide.visible .slide-inner > *:nth-child(3) { transition-delay: 0.3s; }
-.slide.visible .slide-inner > *:nth-child(4) { transition-delay: 0.45s; }
-.slide.visible .slide-inner > *:nth-child(5) { transition-delay: 0.6s; }
-.slide.visible .slide-inner > *:nth-child(6) { transition-delay: 0.75s; }
-.slide.visible .slide-inner > *:nth-child(7) { transition-delay: 0.9s; }
-.eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px; }
-.big-number { font-family: var(--font-display); font-weight: 900; font-size: clamp(64px, 15vw, 120px); line-height: 1; margin: 8px 0; text-wrap: balance; }
-.big-label { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 6vw, 48px); line-height: 1.15; margin: 8px 0; text-wrap: balance; }
-.sub-text { font-size: 16px; line-height: 1.5; opacity: 0.85; margin-top: 16px; max-width: 400px; margin-left: auto; margin-right: auto; }
-.stat-row { display: flex; justify-content: center; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+.slide.visible .slide-inner > *:nth-child(2) { transition-delay: .15s; }
+.slide.visible .slide-inner > *:nth-child(3) { transition-delay: .3s; }
+.slide.visible .slide-inner > *:nth-child(4) { transition-delay: .45s; }
+.slide.visible .slide-inner > *:nth-child(5) { transition-delay: .6s; }
+.slide.visible .slide-inner > *:nth-child(6) { transition-delay: .75s; }
+
+.eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; margin-bottom: 12px; }
+.big-number { font-family: var(--font-display); font-weight: 900; font-size: clamp(60px, 14vw, 110px); line-height: 1; margin: 8px 0; }
+.big-label { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 5.5vw, 44px); line-height: 1.15; margin: 8px 0; text-wrap: balance; }
+.sub-text { font-size: 15px; line-height: 1.55; opacity: .8; margin-top: 16px; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+.stat-row { display: flex; justify-content: center; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
 .stat-item { text-align: center; }
-.stat-value { font-family: var(--font-display); font-weight: 900; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
-.stat-label { font-size: 13px; opacity: 0.7; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
-.person-card { background: rgba(255,255,255,0.08); border-radius: 20px; padding: 28px 24px; margin-top: 20px; backdrop-filter: blur(10px); text-align: left; }
-.person-name { font-family: var(--font-display); font-weight: 900; font-size: 24px; margin-bottom: 4px; }
-.person-role { font-size: 13px; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-.person-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.person-stat { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 14px; }
-.person-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
-.person-stat-label { font-size: 11px; opacity: 0.6; margin-top: 4px; line-height: 1.3; }
-.top-list { text-align: left; margin-top: 20px; list-style: none; }
-.top-list li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.stat-value { font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 7vw, 48px); line-height: 1; }
+.stat-label { font-size: 12px; opacity: .6; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+
+.task-card { background: rgba(255,255,255,.07); border-radius: 20px; padding: 24px 20px; margin-top: 16px; backdrop-filter: blur(10px); text-align: left; }
+.task-title { font-family: var(--font-display); font-weight: 900; font-size: 22px; margin-bottom: 4px; }
+.task-who { font-size: 12px; opacity: .5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.task-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.task-stat { background: rgba(255,255,255,.05); border-radius: 12px; padding: 12px; }
+.task-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 26px; line-height: 1; }
+.task-stat-label { font-size: 11px; opacity: .55; margin-top: 3px; line-height: 1.3; }
+.task-stats.three { grid-template-columns: 1fr 1fr 1fr; }
+
+.top-list { text-align: left; margin-top: 16px; list-style: none; }
+.top-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
 .top-list li:last-child { border-bottom: none; }
-.rank { font-family: var(--font-display); font-weight: 900; font-size: 28px; min-width: 36px; opacity: 0.4; font-variant-numeric: tabular-nums; }
-.top-list .item-name { font-weight: 700; font-size: 16px; flex: 1; }
-.top-list .item-value { font-family: var(--font-display); font-weight: 700; font-size: 18px; opacity: 0.8; font-variant-numeric: tabular-nums; }
-.scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0.5; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; animation: bounce 2s infinite; }
-@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
-.scroll-hint svg { width: 20px; height: 20px; }
-.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--green-primary); z-index: 100; transition: width 0.3s ease; border-radius: 0 2px 2px 0; }
-.nav-dots { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 100; }
-.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: background 0.3s, transform 0.3s; border: none; padding: 0; }
-.nav-dot.active { background: #fff; transform: scale(1.4); }
-.logo-mark { font-family: var(--font-display); font-weight: 900; font-size: 20px; letter-spacing: 3px; opacity: 0.6; margin-bottom: 24px; }
-.circle-deco { position: absolute; border-radius: 50%; opacity: 0.08; pointer-events: none; }
-@media (max-width: 480px) { .stat-row { gap: 20px; } .person-stats { grid-template-columns: 1fr; } .nav-dots { right: 8px; gap: 8px; } .nav-dot { width: 6px; height: 6px; } }
-@media (prefers-reduced-motion: reduce) { .slide-inner > * { opacity: 1; transform: none; transition: none; } .scroll-hint { animation: none; } html { scroll-behavior: auto; } }
+.rank { font-family: var(--font-display); font-weight: 900; font-size: 24px; min-width: 32px; opacity: .35; }
+.item-name { font-weight: 700; font-size: 14px; flex: 1; }
+.item-value { font-family: var(--font-display); font-weight: 700; font-size: 16px; opacity: .75; }
+
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; text-align: left; }
+.hours-item { background: rgba(255,255,255,.06); border-radius: 12px; padding: 12px 14px; }
+.hours-name { font-weight: 700; font-size: 14px; }
+.hours-val { font-family: var(--font-display); font-weight: 900; font-size: 22px; margin-top: 2px; }
+.hours-note { font-size: 11px; opacity: .45; }
+
+.scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .4; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; animation: bounce 2s infinite; }
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+.scroll-hint svg { width: 18px; height: 18px; }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--green); z-index: 100; transition: width .3s ease; border-radius: 0 2px 2px 0; }
+.nav-dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.2); cursor: pointer; transition: background .3s, transform .3s; border: none; padding: 0; }
+.nav-dot.active { background: #fff; transform: scale(1.5); }
+
+.circle-deco { position: absolute; border-radius: 50%; opacity: .07; pointer-events: none; }
+.logo-mark { font-family: var(--font-display); font-weight: 900; font-size: 18px; letter-spacing: 3px; opacity: .5; margin-bottom: 20px; }
+
+@media (max-width: 480px) {
+  .stat-row { gap: 16px; }
+  .task-stats { grid-template-columns: 1fr; }
+  .task-stats.three { grid-template-columns: 1fr; }
+  .hours-grid { grid-template-columns: 1fr; }
+  .nav-dots { right: 6px; gap: 6px; }
+  .nav-dot { width: 5px; height: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-inner > * { opacity: 1; transform: none; transition: none; }
+  .scroll-hint { animation: none; }
+  html { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
 <div class="progress-bar" id="progress"></div>
 <nav class="nav-dots" id="navDots"></nav>
-<section class="slide" style="background: var(--slide-1);"><div class="circle-deco" style="width:400px;height:400px;background:#1DB954;top:-100px;right:-100px;"></div><div class="circle-deco" style="width:250px;height:250px;background:#e94560;bottom:-60px;left:-60px;"></div><div class="slide-inner"><p class="eyebrow">GY Virtual Support</p><p class="big-label" style="font-size:clamp(40px,10vw,72px);">Your 2026<br>Wrapped</p><p class="sub-text">January &ndash; November 2026<br>It's been an incredible year. Let's look back at what the team accomplished.</p></div><div class="scroll-hint"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div></section>
-<section class="slide" style="background: var(--slide-2);"><div class="circle-deco" style="width:500px;height:500px;background:#38ef7d;top:-200px;left:-200px;"></div><div class="slide-inner"><p class="eyebrow">Salesforce Leads Dispositioned</p><p class="big-number">20K+</p><p class="big-label">leads processed</p><p class="sub-text">Your team moved through thousands of Salesforce dispositions this year. The pipeline never stopped flowing.</p></div></section>
-<section class="slide" style="background: var(--slide-3);"><div class="circle-deco" style="width:350px;height:350px;background:#fff;bottom:-100px;right:-100px;"></div><div class="slide-inner"><p class="eyebrow">Your Squad</p><p class="big-number">5</p><p class="big-label">team members</p><div class="stat-row"><div class="stat-item"><div class="stat-value">11</div><div class="stat-label">Months Active</div></div><div class="stat-item"><div class="stat-value">48</div><div class="stat-label">Weeks of Reports</div></div></div></div></section>
-<section class="slide" style="background: var(--slide-4);"><div class="slide-inner"><p class="eyebrow">The Data Powerhouse</p><div class="person-card"><div class="person-name">King Lozano</div><div class="person-role">Data Management &amp; Outreach Lead</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">11,497</div><div class="person-stat-label">Salesforce Leads Updated</div></div><div class="person-stat"><div class="person-stat-value">8,763</div><div class="person-stat-label">Helper Contacts Updated</div></div><div class="person-stat"><div class="person-stat-value">158</div><div class="person-stat-label">WellCare Sorting Sessions</div></div><div class="person-stat"><div class="person-stat-value">132</div><div class="person-stat-label">T65 Calling Sessions</div></div></div></div><p class="sub-text">King's #1 task? Sorting WellCare leads &mdash; 158 sessions of it. That's dedication.</p></div></section>
-<section class="slide" style="background: var(--slide-5);"><div class="slide-inner"><p class="eyebrow">The All-Rounder</p><div class="person-card"><div class="person-name">Joel Presincula</div><div class="person-role">Admin &amp; Reputation Management</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">1,342</div><div class="person-stat-label">Pending Apps Tracked</div></div><div class="person-stat"><div class="person-stat-value">996</div><div class="person-stat-label">Duplicates Merged</div></div><div class="person-stat"><div class="person-stat-value">444</div><div class="person-stat-label">Google Reviews Gathered</div></div><div class="person-stat"><div class="person-stat-value">801</div><div class="person-stat-label">Client Conversations</div></div></div></div><p class="sub-text">Joel also updated 199 pipeline appointments and kept pending applications in check all year.</p></div></section>
-<section class="slide" style="background: var(--slide-6);"><div class="slide-inner"><p class="eyebrow">The Quote Machine</p><div class="person-card"><div class="person-name">Rey Anthony Fetizanan</div><div class="person-role">Sales Support &amp; Med Supp Specialist</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">464</div><div class="person-stat-label">Quotes Generated</div></div><div class="person-stat"><div class="person-stat-value">1,639</div><div class="person-stat-label">Medsupp Leads Updated</div></div><div class="person-stat"><div class="person-stat-value">924</div><div class="person-stat-label">Applications Verified</div></div></div></div><p class="sub-text">Rey converted 92 leads into appointments and verified nearly a thousand applications.</p></div></section>
-<section class="slide" style="background: var(--slide-7);"><div class="slide-inner"><p class="eyebrow">Conversation Champion</p><div class="person-card"><div class="person-name">Apprile Navarro</div><div class="person-role">Client Communications &amp; Data Cleanup</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">1,680</div><div class="person-stat-label">Duplicates Merged</div></div><div class="person-stat"><div class="person-stat-value">276</div><div class="person-stat-label">Client Conversations</div></div><div class="person-stat"><div class="person-stat-value">51</div><div class="person-stat-label">Google Reviews</div></div></div></div><p class="sub-text">Apprile also updated 67 pipeline appointments and kept email and SMS communications sorted.</p></div></section>
-<section class="slide" style="background: var(--slide-8);"><div class="slide-inner"><p class="eyebrow">The Specialist</p><div class="person-card"><div class="person-name">Rina</div><div class="person-role">Med Supp Underwriting Support</div><div class="person-stats"><div class="person-stat"><div class="person-stat-value">3</div><div class="person-stat-label">Agents Supported</div></div><div class="person-stat"><div class="person-stat-value">45</div><div class="person-stat-label">Underwriting Sessions</div></div></div></div><p class="sub-text">Rina supported agents Ted S, John C, and Josh M through specialized Med Supp underwriting ride-alongs and client needs assessments.</p></div></section>
-<section class="slide" style="background: var(--slide-4);"><div class="slide-inner"><p class="eyebrow">Top Team Accomplishments</p><p class="big-label">By the Numbers</p><ul class="top-list"><li><span class="rank">1</span><span class="item-name">Salesforce Leads Dispositioned</span><span class="item-value">20K+</span></li><li><span class="rank">2</span><span class="item-name">Helper Contacts Updated</span><span class="item-value">8,763</span></li><li><span class="rank">3</span><span class="item-name">Duplicates Merged</span><span class="item-value">2,676</span></li><li><span class="rank">4</span><span class="item-name">Pending Apps Tracked</span><span class="item-value">1,342</span></li><li><span class="rank">5</span><span class="item-name">Client Conversations</span><span class="item-value">1,077</span></li><li><span class="rank">6</span><span class="item-name">Applications Verified</span><span class="item-value">924</span></li><li><span class="rank">7</span><span class="item-name">Google Reviews Gathered</span><span class="item-value">495</span></li><li><span class="rank">8</span><span class="item-name">Quotes Generated</span><span class="item-value">464</span></li></ul></div></section>
-<section class="slide" style="background: var(--slide-10);"><div class="circle-deco" style="width:600px;height:600px;background:#1DB954;top:-200px;left:-200px;"></div><div class="circle-deco" style="width:300px;height:300px;background:#fff;bottom:-100px;right:-100px;"></div><div class="slide-inner"><div class="logo-mark">GY VIRTUAL SUPPORT</div><p class="big-label" style="font-size:clamp(36px,8vw,56px);">That's a wrap<br>on 2026.</p><p class="sub-text" style="margin-top:24px;">5 people. 20,000+ leads. 2,676 duplicates merged. 495 Google reviews. Here's to making 2027 even bigger.</p><p style="margin-top:40px;opacity:0.4;font-size:13px;letter-spacing:1px;">JANUARY &ndash; NOVEMBER 2026</p></div></section>
+
+<!-- SLIDE 1: Intro -->
+<section class="slide" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+  <div class="circle-deco" style="width:400px;height:400px;background:#1DB954;top:-100px;right:-100px;"></div>
+  <div class="circle-deco" style="width:250px;height:250px;background:#e94560;bottom:-60px;left:-60px;"></div>
+  <div class="slide-inner">
+    <p class="eyebrow">GY Virtual Support</p>
+    <p class="big-label" style="font-size:clamp(38px,9vw,68px);">Your 2026<br>Wrapped</p>
+    <p class="sub-text">January &ndash; November 2026<br>It's been a year of big numbers and bigger impact. Let's look back at what the team accomplished.</p>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>
+</section>
+
+<!-- SLIDE 2: Team Hours -->
+<section class="slide" style="background: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);">
+  <div class="circle-deco" style="width:500px;height:500px;background:#38ef7d;top:-200px;left:-200px;"></div>
+  <div class="slide-inner">
+    <p class="eyebrow">Total Hours Rendered</p>
+    <p class="big-number">4,965</p>
+    <p class="big-label">hours of work</p>
+    <div class="hours-grid">
+      <div class="hours-item"><div class="hours-name">King Lozano</div><div class="hours-val">1,669</div><div class="hours-note">Jan &ndash; Nov</div></div>
+      <div class="hours-item"><div class="hours-name">Rina Sismundo</div><div class="hours-val">1,657</div><div class="hours-note">Jan &ndash; Nov</div></div>
+      <div class="hours-item"><div class="hours-name">Joel Presincula</div><div class="hours-val">1,187</div><div class="hours-note">Mar &ndash; Nov</div></div>
+      <div class="hours-item"><div class="hours-name">Rey Fetizanan</div><div class="hours-val">229</div><div class="hours-note">Oct &ndash; Nov</div></div>
+      <div class="hours-item"><div class="hours-name">Apprile Navarro</div><div class="hours-val">223</div><div class="hours-note">Oct &ndash; Nov</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: Lead Management & Salesforce -->
+<section class="slide" style="background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Lead Management &amp; Salesforce</p>
+    <div class="task-card">
+      <div class="task-title">Salesforce &amp; CRM Operations</div>
+      <div class="task-who">King Lozano &bull; Rey Fetizanan</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">16,610</div><div class="task-stat-label">Contacts Dispositioned on Salesforce</div></div>
+        <div class="task-stat"><div class="task-stat-value">1,639</div><div class="task-stat-label">MedSupp Leads Updated</div></div>
+      </div>
+    </div>
+    <p class="sub-text">King managed Salesforce dispositions across 49 weeks of WellCare monitoring. Rey kept the MedSupp pipeline organized and leads flowing to agents.</p>
+  </div>
+</section>
+
+<!-- SLIDE 4: Medicare Helper Support -->
+<section class="slide" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Medicare Helper Support</p>
+    <div class="task-card">
+      <div class="task-title">Helper CRM &amp; Five9 Dialer</div>
+      <div class="task-who">King Lozano</div>
+      <div class="task-stats three">
+        <div class="task-stat"><div class="task-stat-value">11,497</div><div class="task-stat-label">Contacts Updated on Medicare Helper</div></div>
+        <div class="task-stat"><div class="task-stat-value">8,763</div><div class="task-stat-label">Contacts Uploaded to Five9</div></div>
+        <div class="task-stat"><div class="task-stat-value">158</div><div class="task-stat-label">WellCare Sorting Sessions</div></div>
+      </div>
+    </div>
+    <p class="sub-text">King kept Medicare Helper and Five9 in sync across the entire year &mdash; sorting, uploading, and updating thousands of contacts for the WellCare campaign.</p>
+  </div>
+</section>
+
+<!-- SLIDE 5: Data Cleanup -->
+<section class="slide" style="background: linear-gradient(135deg, #e94560 0%, #533483 100%);">
+  <div class="circle-deco" style="width:350px;height:350px;background:#fff;bottom:-100px;right:-100px;"></div>
+  <div class="slide-inner">
+    <p class="eyebrow">Data Cleanup &amp; Duplicate Merging</p>
+    <div class="task-card">
+      <div class="task-title">Duplicate Contact Merging</div>
+      <div class="task-who">Apprile Navarro &bull; Joel Presincula</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">1,680</div><div class="task-stat-label">Duplicates Merged (Apprile)</div></div>
+        <div class="task-stat"><div class="task-stat-value">198</div><div class="task-stat-label">Duplicates Merged (Joel)</div></div>
+      </div>
+    </div>
+    <p class="sub-text">1,878 duplicate contacts cleaned from the CRM. That's nearly 2,000 records keeping the database accurate and agent-ready.</p>
+  </div>
+</section>
+
+<!-- SLIDE 6: Application Processing -->
+<section class="slide" style="background: linear-gradient(135deg, #533483 0%, #e94560 50%, #f38181 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Application Processing &amp; Verification</p>
+    <div class="task-card">
+      <div class="task-title">Pending Apps &amp; MAPD Verification</div>
+      <div class="task-who">Joel Presincula</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">1,350</div><div class="task-stat-label">Applications Tracked to Pending</div></div>
+        <div class="task-stat"><div class="task-stat-value">924</div><div class="task-stat-label">Applications Verified (KPI)</div></div>
+        <div class="task-stat"><div class="task-stat-value">387</div><div class="task-stat-label">Moved to MAPD Issued</div></div>
+        <div class="task-stat"><div class="task-stat-value">2,150</div><div class="task-stat-label">Terminations Tracked</div></div>
+      </div>
+    </div>
+    <p class="sub-text">Joel processed the full application lifecycle &mdash; from submission to issuance &mdash; keeping the pipeline clean and clients covered.</p>
+  </div>
+</section>
+
+<!-- SLIDE 7: MedSupp Quoting & Sales -->
+<section class="slide" style="background: linear-gradient(135deg, #0f3460 0%, #533483 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">MedSupp Quoting &amp; Sales Support</p>
+    <div class="task-card">
+      <div class="task-title">Quotes, Leads &amp; Conversions</div>
+      <div class="task-who">Rey Anthony Fetizanan</div>
+      <div class="task-stats three">
+        <div class="task-stat"><div class="task-stat-value">464</div><div class="task-stat-label">Quotes Generated</div></div>
+        <div class="task-stat"><div class="task-stat-value">1,639</div><div class="task-stat-label">Leads Updated on Pipeline</div></div>
+        <div class="task-stat"><div class="task-stat-value">92</div><div class="task-stat-label">Converted to Appointments</div></div>
+      </div>
+    </div>
+    <p class="sub-text">Rey generated hundreds of MedSupp quotes and organized the replacement pipeline &mdash; turning leads into real agent appointments.</p>
+  </div>
+</section>
+
+<!-- SLIDE 8: Appointment Campaign -->
+<section class="slide" style="background: linear-gradient(135deg, #f38181 0%, #e94560 50%, #533483 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">MedSupp Lead Generation Campaign</p>
+    <div class="task-card">
+      <div class="task-title">Appointment Setting &amp; Live Transfers</div>
+      <div class="task-who">King Lozano &bull; Dom Soltes &bull; Apprile Navarro</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">472</div><div class="task-stat-label">Total Appointments Set</div></div>
+        <div class="task-stat"><div class="task-stat-value">299</div><div class="task-stat-label">Shows (63% Show Rate)</div></div>
+        <div class="task-stat"><div class="task-stat-value">94</div><div class="task-stat-label">Deals Sold</div></div>
+        <div class="task-stat"><div class="task-stat-value">84%</div><div class="task-stat-label">MedSupp Show Rate</div></div>
+      </div>
+    </div>
+    <p class="sub-text">241 MedSupp appointments alone &mdash; with an 84% show rate. King set 210 and Dom set 218 appointments across all campaigns.</p>
+  </div>
+</section>
+
+<!-- SLIDE 9: Client Comms & Reputation -->
+<section class="slide" style="background: linear-gradient(135deg, #2d1b69 0%, #e94560 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Client Communications &amp; Reputation</p>
+    <div class="task-card">
+      <div class="task-title">Inbox, Conversations &amp; Google Reviews</div>
+      <div class="task-who">Joel Presincula &bull; Apprile Navarro</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">404</div><div class="task-stat-label">Client Conversations Attended (Apprile)</div></div>
+        <div class="task-stat"><div class="task-stat-value">101</div><div class="task-stat-label">Google Reviews Gathered (Apprile)</div></div>
+        <div class="task-stat"><div class="task-stat-value">104</div><div class="task-stat-label">Inbox Management Sessions (Joel)</div></div>
+        <div class="task-stat"><div class="task-stat-value">97</div><div class="task-stat-label">Reputation Mgmt Sessions (Joel)</div></div>
+      </div>
+    </div>
+    <p class="sub-text">Joel and Apprile kept the communication channels running &mdash; from GYDB conversations and inbox triage to monitoring Google reviews.</p>
+  </div>
+</section>
+
+<!-- SLIDE 10: Graphic Design & Video Editing -->
+<section class="slide" style="background: linear-gradient(135deg, #11998e 0%, #0f3460 100%);">
+  <div class="circle-deco" style="width:400px;height:400px;background:#38ef7d;bottom:-150px;right:-150px;"></div>
+  <div class="slide-inner">
+    <p class="eyebrow">Graphic Design &amp; Video Editing</p>
+    <div class="task-card">
+      <div class="task-title">Visual Content Creation</div>
+      <div class="task-who">Rina Sismundo</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">400</div><div class="task-stat-label">Graphics &amp; Designs Created</div></div>
+        <div class="task-stat"><div class="task-stat-value">148</div><div class="task-stat-label">Videos Edited &amp; Produced</div></div>
+      </div>
+    </div>
+    <p class="sub-text">From Canva flyers and email headers to YouTube videos and social media reels &mdash; Rina designed the visual identity of the brand all year.</p>
+  </div>
+</section>
+
+<!-- SLIDE 11: Marketing Campaigns -->
+<section class="slide" style="background: linear-gradient(135deg, #e94560 0%, #f38181 50%, #2d1b69 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Email Marketing &amp; Social Media</p>
+    <div class="task-card">
+      <div class="task-title">Marketing Campaigns</div>
+      <div class="task-who">Rina Sismundo</div>
+      <div class="task-stats three">
+        <div class="task-stat"><div class="task-stat-value">206</div><div class="task-stat-label">Email Campaigns Blasted</div></div>
+        <div class="task-stat"><div class="task-stat-value">201</div><div class="task-stat-label">Email Content Pieces Created</div></div>
+        <div class="task-stat"><div class="task-stat-value">66</div><div class="task-stat-label">Social Media Posts</div></div>
+      </div>
+    </div>
+    <p class="sub-text">Rina ran the email marketing engine &mdash; writing, designing, and blasting 206 campaigns while keeping social media active.</p>
+  </div>
+</section>
+
+<!-- SLIDE 12: Events, Website & Automation -->
+<section class="slide" style="background: linear-gradient(135deg, #533483 0%, #11998e 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Events, Website &amp; Automation</p>
+    <div class="task-card">
+      <div class="task-title">Event Management &amp; Systems</div>
+      <div class="task-who">Rina Sismundo</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">217</div><div class="task-stat-label">Event Tasks Managed</div></div>
+        <div class="task-stat"><div class="task-stat-value">76</div><div class="task-stat-label">Website Updates</div></div>
+        <div class="task-stat"><div class="task-stat-value">58</div><div class="task-stat-label">Automations &amp; Pipelines Built</div></div>
+        <div class="task-stat"><div class="task-stat-value">43</div><div class="task-stat-label">Forms Created / Updated</div></div>
+      </div>
+    </div>
+    <p class="sub-text">From webinar setups and seminar forms to GHL automations and GYDB website updates &mdash; Rina kept the systems running behind the scenes.</p>
+  </div>
+</section>
+
+<!-- SLIDE 13: WellCare & T65 Outreach -->
+<section class="slide" style="background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #e94560 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">WellCare Sorting &amp; T65 Outreach</p>
+    <div class="task-card">
+      <div class="task-title">Outbound Campaigns</div>
+      <div class="task-who">King Lozano</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">158</div><div class="task-stat-label">WellCare Lead Sorting Sessions</div></div>
+        <div class="task-stat"><div class="task-stat-value">132</div><div class="task-stat-label">T65 Calling Sessions</div></div>
+      </div>
+    </div>
+    <p class="sub-text">King sorted WellCare leads and ran T65 outreach calls throughout the year &mdash; keeping the dialer campaigns alive and agents connected to prospects.</p>
+  </div>
+</section>
+
+<!-- SLIDE 14: Top Accomplishments -->
+<section class="slide" style="background: linear-gradient(135deg, #e94560 0%, #533483 50%, #0f3460 100%);">
+  <div class="slide-inner">
+    <p class="eyebrow">Top Team Accomplishments</p>
+    <p class="big-label">By the Numbers</p>
+    <ul class="top-list">
+      <li><span class="rank">1</span><span class="item-name">Salesforce Leads Dispositioned</span><span class="item-value">16,610</span></li>
+      <li><span class="rank">2</span><span class="item-name">Medicare Helper Contacts Updated</span><span class="item-value">11,497</span></li>
+      <li><span class="rank">3</span><span class="item-name">Five9 Contacts Uploaded</span><span class="item-value">8,763</span></li>
+      <li><span class="rank">4</span><span class="item-name">Duplicates Merged</span><span class="item-value">1,878</span></li>
+      <li><span class="rank">5</span><span class="item-name">Applications Tracked &amp; Verified</span><span class="item-value">1,350</span></li>
+      <li><span class="rank">6</span><span class="item-name">Appointments Set (Campaign)</span><span class="item-value">472</span></li>
+      <li><span class="rank">7</span><span class="item-name">Graphics &amp; Designs Created</span><span class="item-value">400</span></li>
+      <li><span class="rank">8</span><span class="item-name">MedSupp Quotes Generated</span><span class="item-value">464</span></li>
+      <li><span class="rank">9</span><span class="item-name">Email Campaigns Blasted</span><span class="item-value">206</span></li>
+      <li><span class="rank">10</span><span class="item-name">Deals Sold</span><span class="item-value">94</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SLIDE 15: Closing -->
+<section class="slide" style="background: linear-gradient(135deg, #121212 0%, #1DB954 100%);">
+  <div class="circle-deco" style="width:600px;height:600px;background:#1DB954;top:-200px;left:-200px;"></div>
+  <div class="circle-deco" style="width:300px;height:300px;background:#fff;bottom:-100px;right:-100px;"></div>
+  <div class="slide-inner">
+    <div class="logo-mark">GY VIRTUAL SUPPORT</div>
+    <p class="big-label" style="font-size:clamp(34px,8vw,54px);">That's a wrap<br>on 2026.</p>
+    <p class="sub-text" style="margin-top:24px;">5 people. 4,965 hours. 16,610 leads dispositioned. 472 appointments set. 94 deals closed. 400 designs created. Here's to making 2027 even bigger.</p>
+    <p style="margin-top:40px;opacity:.35;font-size:12px;letter-spacing:1.5px;">JANUARY &ndash; NOVEMBER 2026</p>
+  </div>
+</section>
+
 <script>
 (function() {
   const slides = document.querySelectorAll('.slide');
   const progress = document.getElementById('progress');
   const navDots = document.getElementById('navDots');
-  slides.forEach((_, i) => { const dot = document.createElement('button'); dot.className = 'nav-dot'; dot.setAttribute('aria-label', 'Go to slide ' + (i + 1)); dot.addEventListener('click', () => { slides[i].scrollIntoView({ behavior: 'smooth' }); }); navDots.appendChild(dot); });
+  slides.forEach((_, i) => { const d = document.createElement('button'); d.className = 'nav-dot'; d.setAttribute('aria-label', 'Go to slide ' + (i+1)); d.addEventListener('click', () => slides[i].scrollIntoView({behavior:'smooth'})); navDots.appendChild(d); });
   const dots = navDots.querySelectorAll('.nav-dot');
-  const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); const idx = Array.from(slides).indexOf(entry.target); dots.forEach((d, i) => d.classList.toggle('active', i === idx)); progress.style.width = ((idx + 1) / slides.length * 100) + '%'; } }); }, { threshold: 0.5 });
-  slides.forEach(s => observer.observe(s));
-  function animateCounters(slide) { slide.querySelectorAll('.big-number, .stat-value, .person-stat-value, .item-value').forEach(el => { if (el.dataset.animated) return; const raw = el.textContent.replace(/[^0-9.+K]/g, ''); if (raw.includes('K')) return; const target = parseInt(raw, 10); if (isNaN(target) || target === 0) return; el.dataset.animated = '1'; const finalText = el.textContent; const duration = 1200; const start = performance.now(); function tick(now) { const p = Math.min((now - start) / duration, 1); const ease = 1 - Math.pow(1 - p, 3); const current = Math.round(target * ease); el.textContent = finalText.replace(target.toLocaleString('en-US'), current.toLocaleString('en-US')); if (p < 1) requestAnimationFrame(tick); else el.textContent = finalText; } requestAnimationFrame(tick); }); }
-  const counterObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) animateCounters(entry.target); }); }, { threshold: 0.5 });
-  slides.forEach(s => counterObserver.observe(s));
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); const idx = Array.from(slides).indexOf(e.target); dots.forEach((d,i) => d.classList.toggle('active', i===idx)); progress.style.width = ((idx+1)/slides.length*100)+'%'; } }); }, {threshold:.45});
+  slides.forEach(s => obs.observe(s));
+  function animateCounters(slide) { slide.querySelectorAll('.big-number,.stat-value,.task-stat-value,.item-value,.hours-val').forEach(el => { if (el.dataset.a) return; const raw = el.textContent.replace(/[^0-9]/g,''); const target = parseInt(raw,10); if (isNaN(target)||target===0) return; el.dataset.a='1'; const finalText = el.textContent; const dur=1200; const st=performance.now(); function tick(now){const p=Math.min((now-st)/dur,1); const ease=1-Math.pow(1-p,3); const cur=Math.round(target*ease); el.textContent=finalText.replace(target.toLocaleString('en-US'),cur.toLocaleString('en-US')); if(p<1) requestAnimationFrame(tick); else el.textContent=finalText;} requestAnimationFrame(tick); }); }
+  const co = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) animateCounters(e.target); }); }, {threshold:.45});
+  slides.forEach(s => co.observe(s));
 })();
 </script>
 </body>
