@@ -27,6 +27,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 .slide.exit-right{opacity:0;visibility:visible;transform:translateX(30%) scale(.9);z-index:5}
 .slide>*{position:relative;z-index:2}
 .tap-zone.hidden{pointer-events:none}
+.slide.interactive-active>.slide-inner{z-index:60}
 
 /* Tap zones */
 .tap-zone{position:fixed;top:0;bottom:0;z-index:50;cursor:pointer}
@@ -593,6 +594,9 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     const needsAnswer=s.dataset.interactive&&!s.dataset.answered;
     if(needsAnswer){tapL.classList.add('hidden');tapR.classList.add('hidden')}
     else{tapL.classList.remove('hidden');tapR.classList.remove('hidden')}
+    // Raise slide-inner above tap zones if it has clickable content
+    slides.forEach(sl=>sl.classList.remove('interactive-active'));
+    if(s.querySelector('.tap-reveal-wrap,.reactions'))s.classList.add('interactive-active');
   }
 
   function goTo(idx,dir){
