@@ -26,6 +26,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 .slide.exit-left{opacity:0;visibility:visible;transform:translateX(-30%) scale(.9);z-index:5}
 .slide.exit-right{opacity:0;visibility:visible;transform:translateX(30%) scale(.9);z-index:5}
 .slide>*{position:relative;z-index:2}
+.tap-zone.hidden{pointer-events:none}
 
 /* Tap zones */
 .tap-zone{position:fixed;top:0;bottom:0;z-index:50;cursor:pointer}
@@ -585,9 +586,17 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     slide.querySelectorAll('.reveal,.num-pop,.top-list li').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
   }
 
+  const tapL=document.getElementById('tapLeft'),tapR=document.getElementById('tapRight');
+
+  function updateTapZones(){
+    const s=slides[current];
+    const needsAnswer=s.dataset.interactive&&!s.dataset.answered;
+    if(needsAnswer){tapL.classList.add('hidden');tapR.classList.add('hidden')}
+    else{tapL.classList.remove('hidden');tapR.classList.remove('hidden')}
+  }
+
   function goTo(idx,dir){
     if(idx<0||idx>=total||idx===current||transitioning)return;
-    // Block forward on interactive slides until answered
     if(idx>current){
       const cur=slides[current];
       if(cur.dataset.interactive&&!cur.dataset.answered){return}
@@ -598,10 +607,9 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     resetAnimations(next);
     prev.classList.remove('active');prev.classList.add(d==='right'?'exit-left':'exit-right');
     next.classList.remove('exit-left','exit-right');next.classList.add('active');
-    current=idx;updateProgress();
+    current=idx;updateProgress();updateTapZones();
     if(next.dataset.confetti==='true')fireConfetti();
     animateCounters(next);
-    // Show score pill during quizzes
     const pill=document.getElementById('scorePill');
     if(next.dataset.interactive==='quiz'||current>=total-2)pill.classList.add('show');
 
@@ -609,7 +617,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
   }
 
   slides.forEach(s=>{s.style.background=s.dataset.bg});
-  updateProgress();animateCounters(slides[0]);
+  updateProgress();updateTapZones();animateCounters(slides[0]);
 
   // Tap nav
   document.getElementById('tapRight').addEventListener('click',()=>goTo(current+1,'right'));
@@ -653,7 +661,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
           opts[correctIdx].classList.add('correct');
         }
         opts.forEach(o=>{if(o!==opt&&o!==opts[correctIdx])o.classList.add('dimmed')});
-        setTimeout(()=>{result.classList.add('show');if(slide.dataset.confetti==='true')fireConfetti()},600);
+        setTimeout(()=>{result.classList.add('show');if(slide.dataset.confetti==='true')fireConfetti();updateTapZones()},600);
       });
     });
   });
@@ -671,6 +679,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
           else c.classList.add('loser');
         });
         if(card.dataset.wins==='true')emojiRain(['&#128077;','&#11088;']);
+        updateTapZones();
       });
     });
   });
