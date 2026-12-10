@@ -69,7 +69,8 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 .slide.active .num-pop{animation:numberPop .8s cubic-bezier(.17,.67,.35,1.3) forwards;animation-delay:.3s;opacity:0}
 
 /* Content */
-.slide-inner{max-width:500px;width:100%}
+.slide-inner{max-width:500px;width:100%;margin-top:auto;margin-bottom:auto}
+.slide{justify-content:flex-start}
 .eyebrow{font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.6;margin-bottom:10px}
 .big-number{font-family:var(--font-display);font-weight:900;font-size:clamp(64px,16vw,120px);line-height:.95;margin:8px 0;background:linear-gradient(135deg,#fff,rgba(255,255,255,.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .big-label{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,6vw,48px);line-height:1.1;margin:8px 0;text-wrap:balance}
@@ -205,7 +206,11 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 .score-val{color:var(--green)}
 
 @media(max-width:480px){
-  .task-stats,.task-stats.three{grid-template-columns:1fr}
+  .task-stats{grid-template-columns:1fr 1fr;gap:6px}
+  .task-stats.three{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .task-stat{padding:11px 9px}
+  .task-stat-label{font-size:9px}
+  .task-card{padding:16px 12px}
   .hours-grid{grid-template-columns:1fr}
   .task-stat-value{font-size:24px}
   .slide{padding:52px 18px 24px}
@@ -231,7 +236,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <div class="emoji-rain" id="emojiRain"></div>
 <button class="vo-btn" id="voBtn" aria-label="Turn voiceover on or off"><span class="vo-ico">&#128264;</span><span class="vo-txt">Turn on voiceover</span></button>
 <button class="vo-cta" id="voCta">&#128266; Play with voiceover</button>
-<div class="score-pill" id="scorePill"><span class="score-icon">&#9733;</span> Score: <span class="score-val" id="scoreVal">0</span>/5</div>
+<div class="score-pill" id="scorePill"><span class="score-icon">&#9733;</span> Score: <span class="score-val" id="scoreVal">0</span>/<span id="scoreMax">0</span></div>
 
 <div class="slides-wrap" id="slidesWrap">
 
@@ -322,7 +327,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 5: Karl — Breakdown + Results -->
-<section data-say="Karl's automations cover lead nurturing, appointment setting, pipeline management, and dialer integration, across three CRM platforms. This is the engine that lets your agents focus on selling." class="slide" data-bg="linear-gradient(135deg,#533483,#0f3460 50%,#e94560)">
+<section data-say="Karl's automations cover lead nurturing, appointment setting, pipeline management, and dialer integration, across three CRM platforms. This is the engine that lets your agents focus on selling. And while call fronting isn't Karl's regular role, as team lead Karl also jumped on the phones to support the team, setting twenty-one appointments and live transfers." class="slide" data-bg="linear-gradient(135deg,#533483,#0f3460 50%,#e94560)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Karl Heinrich Ferrera</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Team Lead &middot; Automation &amp; Systems Specialist</p>
@@ -334,6 +339,16 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
         <div class="task-stat"><div class="task-stat-value">21</div><div class="task-stat-label">CRM &amp; Pipeline</div></div>
         <div class="task-stat"><div class="task-stat-value">16</div><div class="task-stat-label">Dialer Integration</div></div>
       </div>
+    </div>
+    <div class="task-card reveal" style="margin-top:12px">
+      <div class="task-title">Call Fronting Support</div>
+      <div class="task-who" style="margin-top:2px">T65 &middot; Medicare Supplement &middot; Dental campaigns</div>
+      <div class="task-stats three">
+        <div class="task-stat"><div class="task-stat-value">21</div><div class="task-stat-label">Appts &amp; Live Transfers</div></div>
+        <div class="task-stat"><div class="task-stat-value">13</div><div class="task-stat-label">Shows</div></div>
+        <div class="task-stat"><div class="task-stat-value">2</div><div class="task-stat-label">Deals Sold</div></div>
+      </div>
+      <p style="font-size:11px;opacity:.55;margin-top:10px;font-style:italic;line-height:1.4">* Not a regular call fronter &mdash; as team lead, Karl jumped on the phones to support the team when needed.</p>
     </div>
     <p class="sub-text reveal" style="margin-top:12px">Beyond leading the team and distributing tasks across all operations, Karl built the automation backbone across 3 CRM platforms &mdash; so agents could focus on selling.</p>
   </div>
@@ -654,11 +669,13 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     </div>
     <div class="task-card reveal" style="margin-top:12px">
       <div class="task-title">By Call Fronter</div>
-      <div class="task-stats three">
+      <div class="task-stats">
         <div class="task-stat"><div class="task-stat-value">218</div><div class="task-stat-label">Dom (41 sold)</div></div>
         <div class="task-stat"><div class="task-stat-value">210</div><div class="task-stat-label">King (42 sold)</div></div>
         <div class="task-stat"><div class="task-stat-value">23</div><div class="task-stat-label">Apprile (9 sold, ~5 wks)</div></div>
+        <div class="task-stat"><div class="task-stat-value">21</div><div class="task-stat-label">Karl* (2 sold)</div></div>
       </div>
+      <p style="font-size:11px;opacity:.55;margin-top:10px;font-style:italic">* Team lead, supporting the call fronting team</p>
     </div>
     <div class="reactions reveal">
       <button class="reaction-btn" data-emoji="&#128176;">&#128176;</button>
@@ -668,44 +685,27 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
   </div>
 </section>
 
-<!-- 18: QUIZ — Final question -->
-<section data-say="Final question. What was the team's biggest output by volume?" data-say-after="Over seven hundred three thousand contacts enrolled in automated workflows, plus sixteen thousand six hundred ten leads dispositioned as the top hands-on output." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)" data-interactive="quiz" data-answer="0" data-points="1">
-  <div class="slide-inner">
-    <p class="eyebrow reveal">Final Question</p>
-    <p class="quiz-question reveal">What was the team's biggest output by volume?</p>
-    <div class="quiz-options reveal">
-      <button class="quiz-opt" data-idx="0">Leads Dispositioned</button>
-      <button class="quiz-opt" data-idx="1">Contacts Enrolled in Automations</button>
-      <button class="quiz-opt" data-idx="2">Agent Calls Monitored</button>
-    </div>
-    <div class="quiz-result">
-      <div class="quiz-result-number">703K+</div>
-      <div class="quiz-result-label">contacts enrolled in automated workflows &mdash; plus 16,610 leads dispositioned as the top hands-on output</div>
-    </div>
-  </div>
-</section>
-
-<!-- 19: Top Accomplishments -->
-<section data-say="Here are your top ten numbers of the year." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)">
+<!-- 18: Top Accomplishments -->
+<section data-say="Here are your top ten numbers of the year: appointments and live transfers, quotes, automations and funnels, and creative content." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Top 10</p>
     <p class="big-label reveal">By the Numbers</p>
     <ul class="top-list">
-      <li><span class="rank">1</span><span class="item-name">Contacts Enrolled in Automations</span><span class="item-value">703K+</span></li>
-      <li><span class="rank">2</span><span class="item-name">Agent Calls Monitored</span><span class="item-value">38,060</span></li>
-      <li><span class="rank">3</span><span class="item-name">Leads Dispositioned</span><span class="item-value">16,610</span></li>
-      <li><span class="rank">4</span><span class="item-name">Client Contacts Updated</span><span class="item-value">11,497</span></li>
-      <li><span class="rank">5</span><span class="item-name">Dialer Lists Uploaded</span><span class="item-value">8,763</span></li>
-      <li><span class="rank">6</span><span class="item-name">Sold Cases Tracked</span><span class="item-value">2,409</span></li>
-      <li><span class="rank">7</span><span class="item-name">Duplicate Records Cleaned</span><span class="item-value">1,878</span></li>
-      <li><span class="rank">8</span><span class="item-name">Applications Processed</span><span class="item-value">1,350</span></li>
-      <li><span class="rank">9</span><span class="item-name">Appointments Set</span><span class="item-value">472</span></li>
-      <li><span class="rank">10</span><span class="item-name">Graphics &amp; Designs Created</span><span class="item-value">400</span></li>
+      <li><span class="rank">1</span><span class="item-name">Appointments &amp; Live Transfers Set</span><span class="item-value">472</span></li>
+      <li><span class="rank">2</span><span class="item-name">Medicare Supplement Quotes Generated</span><span class="item-value">464</span></li>
+      <li><span class="rank">3</span><span class="item-name">Graphics &amp; Designs Created</span><span class="item-value">400</span></li>
+      <li><span class="rank">4</span><span class="item-name">Shows from Appointments &amp; Live Transfers</span><span class="item-value">299</span></li>
+      <li><span class="rank">5</span><span class="item-name">Workflows &amp; Automations Built</span><span class="item-value">154</span></li>
+      <li><span class="rank">6</span><span class="item-name">Videos Produced</span><span class="item-value">148</span></li>
+      <li><span class="rank">7</span><span class="item-name">Deals Sold from Appointments &amp; Live Transfers</span><span class="item-value">94</span></li>
+      <li><span class="rank">8</span><span class="item-name">Marketing Automations Built</span><span class="item-value">58</span></li>
+      <li><span class="rank">9</span><span class="item-name">Funnels &amp; Landing Pages Built</span><span class="item-value">14</span></li>
+      <li><span class="rank">10</span><span class="item-name">AI Voice &amp; Chat Systems Built</span><span class="item-value">7</span></li>
     </ul>
   </div>
 </section>
 
-<!-- 20: Score + Closing -->
+<!-- 19: Score + Closing -->
 <section data-say="That's a wrap on 2026. Thank you for trusting us with your business. Here's to making 2027 even bigger." class="slide" data-bg="linear-gradient(135deg,#121212,var(--green))" data-confetti="true">
   <div class="float-circle" style="width:500px;height:500px;background:var(--green);top:-160px;left:-160px"></div>
   <div class="float-circle" style="width:250px;height:250px;background:#fff;bottom:-80px;right:-80px;animation-delay:-5s"></div>
@@ -941,12 +941,14 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
   voCta.addEventListener('click',e=>{e.stopPropagation();setVo(true)});
   window.voSyncCta=function(){voCta.classList.toggle('hide',voOn||current!==0)};
 
+  document.getElementById('scoreMax').textContent=document.querySelectorAll('.slide[data-interactive="quiz"]').length;
   // Update score on closing slide
   const closingText=document.getElementById('closingText');
   const origText=closingText.textContent;
   const obs=new MutationObserver(()=>{
     if(slides[total-1].classList.contains('active')){
-      const msg=score===5?'Perfect score! You really know your team.':score>=3?'Great job! You know your team well.':'Now you know what your team has been up to!';
+      const qn=document.querySelectorAll('.slide[data-interactive="quiz"]').length;
+      const msg=score===qn?'Perfect score! You really know your team.':score>=Math.ceil(qn/2)?'Great job! You know your team well.':'Now you know what your team has been up to!';
       closingText.textContent=msg+' '+origText;
     }
   });
