@@ -904,27 +904,22 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 
   // === VOICEOVER ===
   const voBtn=document.getElementById('voBtn');
-  const synth=window.speechSynthesis;
-  let voOn=false,voice=null;
-  function pickVoice(){
-    const vs=synth?synth.getVoices():[];
-    const en=vs.filter(v=>/^en/i.test(v.lang));
-    voice=en.find(v=>/natural|neural|google us|samantha|aria|jenny/i.test(v.name))||en[0]||null;
+  const AUDIO_BASE='audio/';
+  const voAudio=new Audio();voAudio.preload='auto';
+  let voOn=false;
+  function clipUrl(id){return (window.VO_CLIPS&&window.VO_CLIPS[id])||AUDIO_BASE+id+'.mp3'}
+  function play(id){
+    voAudio.pause();
+    if(!voOn)return;
+    voAudio.src=clipUrl(id);voAudio.currentTime=0;
+    voAudio.play().catch(()=>{});
   }
-  if(synth){pickVoice();synth.onvoiceschanged=pickVoice}else{voBtn.style.display='none'}
-  function speak(text){
-    if(!voOn||!synth||!text)return;
-    synth.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    if(voice)u.voice=voice;u.rate=1;u.pitch=1;
-    synth.speak(u);
-  }
-  window.voSpeakSlide=function(){const s=slides[current];speak(s.dataset.answered&&s.dataset.sayAfter?s.dataset.sayAfter:s.dataset.say)};
-  window.voSpeakAfter=function(slide){if(slide===slides[current])speak(slide.dataset.sayAfter)};
+  window.voSpeakSlide=function(){const s=slides[current],n=current+1;play(s.dataset.answered&&s.dataset.sayAfter?'s'+n+'b':'s'+n)};
+  window.voSpeakAfter=function(slide){const i=slides.indexOf(slide);if(i===current&&slide.dataset.sayAfter)play('s'+(i+1)+'b')};
   voBtn.addEventListener('click',e=>{
     e.stopPropagation();voOn=!voOn;
     voBtn.classList.toggle('on',voOn);voBtn.innerHTML=voOn?'&#128266;':'&#128264;';
-    if(voOn)voSpeakSlide();else synth.cancel();
+    if(voOn)voSpeakSlide();else voAudio.pause();
   });
 
   // Update score on closing slide
