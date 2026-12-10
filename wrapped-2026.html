@@ -192,6 +192,8 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 @keyframes emojiDrop{0%{opacity:1;transform:translateY(-40px) rotate(0deg)}80%{opacity:1}100%{opacity:0;transform:translateY(110vh) rotate(360deg)}}
 
 /* Score tracker */
+.vo-btn{position:fixed;top:24px;right:14px;z-index:210;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.vo-btn.on{background:var(--green);color:#000;border-color:var(--green)}
 .score-pill{position:fixed;bottom:16px;right:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:8px 16px;z-index:200;display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:13px;font-weight:700;opacity:0;transform:translateY(10px);transition:all .4s ease}
 .score-pill.show{opacity:1;transform:translateY(0)}
 .score-icon{font-size:16px}
@@ -222,12 +224,13 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <div class="tap-zone tap-right" id="tapRight"></div>
 <canvas id="confetti"></canvas>
 <div class="emoji-rain" id="emojiRain"></div>
+<button class="vo-btn" id="voBtn" aria-label="Toggle voiceover" title="Voiceover">&#128264;</button>
 <div class="score-pill" id="scorePill"><span class="score-icon">&#9733;</span> Score: <span class="score-val" id="scoreVal">0</span>/5</div>
 
 <div class="slides-wrap" id="slidesWrap">
 
 <!-- 1: Intro -->
-<section class="slide active" data-bg="linear-gradient(135deg,#1a1a2e,#16213e 40%,#0f3460)">
+<section data-say="Welcome to your 2026 Wrapped, from GY Virtual Support. This year was full of big numbers and even bigger impact. Let's walk through everything your virtual team delivered." class="slide active" data-bg="linear-gradient(135deg,#1a1a2e,#16213e 40%,#0f3460)">
   <div class="float-circle" style="width:350px;height:350px;background:var(--green);top:-80px;right:-80px"></div>
   <div class="float-circle" style="width:200px;height:200px;background:#e94560;bottom:-40px;left:-40px;animation-delay:-3s"></div>
   <div class="slide-inner">
@@ -240,7 +243,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 2: QUIZ — Guess total hours -->
-<section class="slide" data-bg="linear-gradient(135deg,#2d1b69,#11998e)" data-interactive="quiz" data-answer="2" data-points="1">
+<section data-say="Let's start with a guess. How many total hours do you think your virtual team logged this year? Tap your answer." data-say-after="Eight thousand, two hundred seventy-four hours across seven team members. That's like one person working nonstop for three hundred forty-five straight days." class="slide" data-bg="linear-gradient(135deg,#2d1b69,#11998e)" data-interactive="quiz" data-answer="2" data-points="1">
   <div class="slide-inner">
     <p class="eyebrow reveal">Can You Guess?</p>
     <p class="quiz-question reveal">How many total hours did your virtual team log this year?</p>
@@ -259,7 +262,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 3: Team Hours reveal -->
-<section class="slide" data-bg="linear-gradient(135deg,#2d1b69,#11998e)">
+<section data-say="Here's how those hours break down across the team, each person covering a different part of your operation." class="slide" data-bg="linear-gradient(135deg,#2d1b69,#11998e)">
   <div class="float-circle" style="width:450px;height:450px;background:#38ef7d;top:-180px;left:-180px"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">The Breakdown</p>
@@ -286,7 +289,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ KARL HEINRICH FERRERA ============ -->
 
 <!-- 4: Karl — Automations Big Number -->
-<section class="slide" data-bg="linear-gradient(135deg,#0f3460,#1a1a2e 50%,#e94560)">
+<section data-say="Meet Karl, our team lead. Karl distributes tasks, leads the team, and oversees every operation. On top of that, he built one hundred sixty-eight workflows and funnels this year, with over seven hundred thousand contacts enrolled. That's more than the entire population of Denver." class="slide" data-bg="linear-gradient(135deg,#0f3460,#1a1a2e 50%,#e94560)">
   <div class="float-circle" style="width:400px;height:400px;background:rgba(233,69,96,0.15);top:-120px;right:-120px"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Karl Heinrich Ferrera</p>
@@ -313,7 +316,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 5: Karl — Breakdown + Results -->
-<section class="slide" data-bg="linear-gradient(135deg,#533483,#0f3460 50%,#e94560)">
+<section data-say="Karl's automations cover lead nurturing, appointment setting, pipeline management, and dialer integration, across three CRM platforms. This is the engine that lets your agents focus on selling." class="slide" data-bg="linear-gradient(135deg,#533483,#0f3460 50%,#e94560)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Karl Heinrich Ferrera</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Team Lead &middot; Automation &amp; Systems Specialist</p>
@@ -333,7 +336,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ DOM SOLTES ============ -->
 
 <!-- 6: Dom — Call Fronting (main) -->
-<section class="slide" data-bg="linear-gradient(135deg,#0f3460,#1a1a2e 50%,#533483)">
+<section data-say="Next is Dom, our call fronter. Dom set two hundred eighteen appointments and live transfers, with one hundred forty shows and forty-one deals sold. That's roughly one new appointment every business day." class="slide" data-bg="linear-gradient(135deg,#0f3460,#1a1a2e 50%,#533483)">
   <div class="float-circle" style="width:350px;height:350px;background:rgba(30,144,255,0.12);bottom:-100px;left:-100px"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Dom Soltes</p>
@@ -360,7 +363,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 7: Dom — Side Tasks -->
-<section class="slide" data-bg="linear-gradient(135deg,#1a1a2e,#e94560 50%,#0f3460)">
+<section data-say="Beyond the phones, Dom also handled side tasks: three hundred seventy-two sales reports, over thirty-eight thousand agent calls monitored, and support work like drug plans, client data matching, and sales report corrections." class="slide" data-bg="linear-gradient(135deg,#1a1a2e,#e94560 50%,#0f3460)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Dom Soltes &mdash; Beyond the Phones</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Side tasks, on top of call fronting</p>
@@ -390,7 +393,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ KING LOZANO ============ -->
 
 <!-- 8: THIS OR THAT — Salesforce vs Helper -->
-<section class="slide" data-bg="linear-gradient(135deg,#0f3460,#e94560)" data-interactive="tot">
+<section data-say="Time for this or that. For lead management, which number was bigger? Tap your pick." data-say-after="Leads dispositioned wins, at sixteen thousand, six hundred ten." class="slide" data-bg="linear-gradient(135deg,#0f3460,#e94560)" data-interactive="tot">
   <div class="slide-inner">
     <p class="eyebrow reveal">This or That</p>
     <p class="quiz-question reveal">Which number was bigger for lead management?</p>
@@ -403,7 +406,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 9: King — Accomplishments -->
-<section class="slide" data-bg="linear-gradient(135deg,#0f3460,#16213e 50%,#e94560)">
+<section data-say="That was King's work. King manages leads and sets appointments. Besides dispositioning more than sixteen thousand leads, King updated over eleven thousand client contacts, uploaded eight thousand seven hundred dialer list contacts, and set two hundred ten appointments, with forty-two deals sold. November alone brought twenty-two deals." class="slide" data-bg="linear-gradient(135deg,#0f3460,#16213e 50%,#e94560)">
   <div class="float-circle" style="width:300px;height:300px;background:#e94560;top:-60px;right:-80px;animation-delay:-2s"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">King Lozano</p>
@@ -439,7 +442,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ RINA SISMUNDO ============ -->
 
 <!-- 10: THIS OR THAT — Graphics vs Videos -->
-<section class="slide" data-bg="linear-gradient(135deg,#11998e,#0f3460)" data-interactive="tot">
+<section data-say="Another this or that. Which did your marketing team create more of, graphics or videos?" data-say-after="Graphics wins, with four hundred designs, plus one hundred forty-eight videos." class="slide" data-bg="linear-gradient(135deg,#11998e,#0f3460)" data-interactive="tot">
   <div class="slide-inner">
     <p class="eyebrow reveal">This or That</p>
     <p class="quiz-question reveal">Which did your marketing team create more of?</p>
@@ -452,7 +455,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 11: Rina — Full Accomplishments -->
-<section class="slide" data-bg="linear-gradient(135deg,#533483,#11998e)">
+<section data-say="That's Rina, our marketing, design, and video specialist. Along with designs and videos, Rina sent two hundred six email campaigns and handled events, website updates, automations, and forms. That's more than one new creative asset every single day of the year." class="slide" data-bg="linear-gradient(135deg,#533483,#11998e)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Rina Sismundo</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Marketing, Graphic Design &amp; Video Production</p>
@@ -486,7 +489,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ JOEL PRESINCULA ============ -->
 
 <!-- 12: Joel — Accomplishments -->
-<section class="slide" data-bg="linear-gradient(135deg,#533483,#e94560 50%,#f38181)">
+<section data-say="Joel joined the team in April and handles applications and client communications. He tracked one thousand three hundred fifty applications, verified nine hundred twenty-four, and helped bring in four hundred forty-four Google reviews. That's about seven applications every business day." class="slide" data-bg="linear-gradient(135deg,#533483,#e94560 50%,#f38181)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Joel Presincula</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Application Processing &amp; Client Communications</p>
@@ -521,7 +524,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ REY ANTHONY FETIZANAN ============ -->
 
 <!-- 13: Rey — Accomplishments -->
-<section class="slide" data-bg="linear-gradient(135deg,#0f3460,#533483)">
+<section data-say="Rey joined in November and focuses on Medicare Supplement quoting. In about five weeks, he generated four hundred sixty-four quotes. That's nearly one every twenty-five minutes." class="slide" data-bg="linear-gradient(135deg,#0f3460,#533483)">
   <div class="float-circle" style="width:280px;height:280px;background:#533483;top:-60px;left:-80px;animation-delay:-4s"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Rey Anthony Fetizanan</p>
@@ -549,7 +552,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ APPRILE NAVARRO ============ -->
 
 <!-- 14: QUIZ — Duplicates -->
-<section class="slide" data-bg="linear-gradient(135deg,#e94560,#533483)" data-interactive="quiz" data-answer="1" data-points="1">
+<section data-say="Our newest team member, Apprile, started in November. How many duplicate records do you think she cleaned up in just five weeks?" data-say-after="One thousand six hundred eighty. That's about sixty-seven records cleaned every single day." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483)" data-interactive="quiz" data-answer="1" data-points="1">
   <div class="float-circle" style="width:320px;height:320px;background:#fff;bottom:-80px;right:-80px"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Apprile Navarro &mdash; Pop Quiz</p>
@@ -569,7 +572,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 15: Apprile — Full Accomplishments + Results -->
-<section class="slide" data-bg="linear-gradient(135deg,#2d1b69,#e94560)">
+<section data-say="In just five weeks, Apprile also handled four hundred four client conversations and set twenty-three appointments, with nine deals sold. That's almost two deals a week, from day one." class="slide" data-bg="linear-gradient(135deg,#2d1b69,#e94560)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Apprile Navarro</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Data Cleanup, Client Comms &amp; Appointment Setting</p>
@@ -603,7 +606,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ TEAM TOTALS ============ -->
 
 <!-- 16: QUIZ — Total deals sold -->
-<section class="slide" data-bg="linear-gradient(135deg,#f38181,#e94560 50%,#533483)" data-interactive="quiz" data-answer="2" data-points="1" data-confetti="true">
+<section data-say="Now the big one. How many total deals did the team's appointments close?" data-say-after="Ninety-four deals, from four hundred seventy-two appointments. Picture a full movie theater, where ninety-four people walked out with a signed deal." class="slide" data-bg="linear-gradient(135deg,#f38181,#e94560 50%,#533483)" data-interactive="quiz" data-answer="2" data-points="1" data-confetti="true">
   <div class="slide-inner">
     <p class="eyebrow reveal">The Big One</p>
     <p class="quiz-question reveal">How many total deals did the team's appointments close?</p>
@@ -623,7 +626,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 17: Team Campaign Summary -->
-<section class="slide" data-bg="linear-gradient(135deg,#f38181,#e94560 50%,#533483)">
+<section data-say="Here's the full campaign picture: four hundred seventy-two appointments, two hundred ninety-nine shows, and ninety-four deals sold, with an eighty-four percent show rate on Medicare Supplement appointments." class="slide" data-bg="linear-gradient(135deg,#f38181,#e94560 50%,#533483)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Team Campaign Results</p>
     <div class="task-card reveal">
@@ -652,7 +655,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 18: QUIZ — Final question -->
-<section class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)" data-interactive="quiz" data-answer="0" data-points="1">
+<section data-say="Final question. What was the team's biggest output by volume?" data-say-after="Over seven hundred three thousand contacts enrolled in automated workflows, plus sixteen thousand six hundred ten leads dispositioned as the top hands-on output." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)" data-interactive="quiz" data-answer="0" data-points="1">
   <div class="slide-inner">
     <p class="eyebrow reveal">Final Question</p>
     <p class="quiz-question reveal">What was the team's biggest output by volume?</p>
@@ -669,7 +672,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 19: Top Accomplishments -->
-<section class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)">
+<section data-say="Here are your top ten numbers of the year." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483 50%,#0f3460)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Top 10</p>
     <p class="big-label reveal">By the Numbers</p>
@@ -689,7 +692,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 </section>
 
 <!-- 20: Score + Closing -->
-<section class="slide" data-bg="linear-gradient(135deg,#121212,var(--green))" data-confetti="true">
+<section data-say="That's a wrap on 2026. Thank you for trusting us with your business. Here's to making 2027 even bigger." class="slide" data-bg="linear-gradient(135deg,#121212,var(--green))" data-confetti="true">
   <div class="float-circle" style="width:500px;height:500px;background:var(--green);top:-160px;left:-160px"></div>
   <div class="float-circle" style="width:250px;height:250px;background:#fff;bottom:-80px;right:-80px;animation-delay:-5s"></div>
   <div class="slide-inner">
@@ -754,7 +757,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     resetAnimations(next);
     prev.classList.remove('active');prev.classList.add(d==='right'?'exit-left':'exit-right');
     next.classList.remove('exit-left','exit-right');next.classList.add('active');
-    current=idx;updateProgress();updateTapZones();
+    current=idx;updateProgress();updateTapZones();if(window.voSpeakSlide)voSpeakSlide();
     if(next.dataset.confetti==='true')fireConfetti();
     animateCounters(next);
     const pill=document.getElementById('scorePill');
@@ -808,7 +811,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
           opts[correctIdx].classList.add('correct');
         }
         opts.forEach(o=>{if(o!==opt&&o!==opts[correctIdx])o.classList.add('dimmed')});
-        setTimeout(()=>{result.classList.add('show');if(slide.dataset.confetti==='true')fireConfetti();updateTapZones()},600);
+        setTimeout(()=>{result.classList.add('show');if(slide.dataset.confetti==='true')fireConfetti();updateTapZones();voSpeakAfter(slide)},600);
       });
     });
   });
@@ -826,7 +829,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
           else c.classList.add('loser');
         });
         if(card.dataset.wins==='true')emojiRain(['&#128077;','&#11088;']);
-        updateTapZones();
+        updateTapZones();voSpeakAfter(slide);
       });
     });
   });
@@ -897,6 +900,32 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
       ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.globalAlpha=Math.max(0,p.op);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});
     if(alive>0)requestAnimationFrame(animConfetti);else{running=false;ctx.clearRect(0,0,canvas.width,canvas.height)}
   }
+
+
+  // === VOICEOVER ===
+  const voBtn=document.getElementById('voBtn');
+  const synth=window.speechSynthesis;
+  let voOn=false,voice=null;
+  function pickVoice(){
+    const vs=synth?synth.getVoices():[];
+    const en=vs.filter(v=>/^en/i.test(v.lang));
+    voice=en.find(v=>/natural|neural|google us|samantha|aria|jenny/i.test(v.name))||en[0]||null;
+  }
+  if(synth){pickVoice();synth.onvoiceschanged=pickVoice}else{voBtn.style.display='none'}
+  function speak(text){
+    if(!voOn||!synth||!text)return;
+    synth.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    if(voice)u.voice=voice;u.rate=1;u.pitch=1;
+    synth.speak(u);
+  }
+  window.voSpeakSlide=function(){const s=slides[current];speak(s.dataset.answered&&s.dataset.sayAfter?s.dataset.sayAfter:s.dataset.say)};
+  window.voSpeakAfter=function(slide){if(slide===slides[current])speak(slide.dataset.sayAfter)};
+  voBtn.addEventListener('click',e=>{
+    e.stopPropagation();voOn=!voOn;
+    voBtn.classList.toggle('on',voOn);voBtn.innerHTML=voOn?'&#128266;':'&#128264;';
+    if(voOn)voSpeakSlide();else synth.cancel();
+  });
 
   // Update score on closing slide
   const closingText=document.getElementById('closingText');
