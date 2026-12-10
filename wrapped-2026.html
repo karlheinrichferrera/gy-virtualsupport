@@ -318,7 +318,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     <p class="big-number num-pop">11,497</p>
     <p class="big-label reveal">contacts updated</p>
     <div class="tap-reveal-wrap reveal">
-      <div class="tap-reveal" onclick="this.classList.toggle('flipped')">
+      <div class="tap-reveal" data-reveal="true" onclick="this.classList.add('flipped');setTimeout(updateTapZonesGlobal,400)">
         <div class="tap-reveal-front"><div class="tap-reveal-icon">&#128064;</div><div class="tap-reveal-text">Tap to reveal Five9 uploads</div></div>
         <div class="tap-reveal-back"><div class="tap-reveal-stat">8,763</div><div class="tap-reveal-label">Contacts Uploaded to Five9</div></div>
       </div>
@@ -498,7 +498,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     <p class="eyebrow reveal">WellCare &amp; T65 Outreach</p>
     <p class="big-label reveal">King's Outbound Campaigns</p>
     <div class="tap-reveal-wrap reveal">
-      <div class="tap-reveal" onclick="this.classList.toggle('flipped')">
+      <div class="tap-reveal" data-reveal="true" onclick="this.classList.add('flipped');setTimeout(updateTapZonesGlobal,400)">
         <div class="tap-reveal-front"><div class="tap-reveal-icon">&#128222;</div><div class="tap-reveal-text">Tap to reveal calling sessions</div></div>
         <div class="tap-reveal-back"><div class="tap-reveal-stat">158 + 132</div><div class="tap-reveal-label">WellCare Sorting + T65 Calling Sessions</div></div>
       </div>
@@ -592,12 +592,11 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
   function updateTapZones(){
     const s=slides[current];
     const needsAnswer=s.dataset.interactive&&!s.dataset.answered;
-    if(needsAnswer){tapL.classList.add('hidden');tapR.classList.add('hidden')}
+    const hasTapReveal=s.querySelector('.tap-reveal:not(.flipped)');
+    if(needsAnswer||hasTapReveal){tapL.classList.add('hidden');tapR.classList.add('hidden')}
     else{tapL.classList.remove('hidden');tapR.classList.remove('hidden')}
-    // Raise slide-inner above tap zones if it has clickable content
-    slides.forEach(sl=>sl.classList.remove('interactive-active'));
-    if(s.querySelector('.tap-reveal-wrap,.reactions'))s.classList.add('interactive-active');
   }
+  window.updateTapZonesGlobal=updateTapZones;
 
   function goTo(idx,dir){
     if(idx<0||idx>=total||idx===current||transitioning)return;
