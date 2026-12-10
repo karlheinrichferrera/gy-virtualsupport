@@ -192,8 +192,13 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 @keyframes emojiDrop{0%{opacity:1;transform:translateY(-40px) rotate(0deg)}80%{opacity:1}100%{opacity:0;transform:translateY(110vh) rotate(360deg)}}
 
 /* Score tracker */
-.vo-btn{position:fixed;top:24px;right:14px;z-index:210;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
-.vo-btn.on{background:var(--green);color:#000;border-color:var(--green)}
+.vo-btn{position:fixed;top:24px;right:12px;z-index:210;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:24px;background:var(--green);color:#000;border:none;font-family:var(--font-display);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35);animation:voPulse 1.8s ease-in-out infinite}
+.vo-btn .vo-ico{font-size:18px}
+.vo-btn.on{background:#fff;animation:none}
+@keyframes voPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,185,84,.7),0 4px 18px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 12px rgba(29,185,84,0),0 4px 18px rgba(0,0,0,.35)}}
+.vo-cta{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:210;display:flex;align-items:center;gap:10px;padding:16px 28px;border-radius:40px;background:var(--green);color:#000;border:none;font-family:var(--font-display);font-weight:900;font-size:17px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.4);animation:voPulse 1.8s ease-in-out infinite}
+.vo-cta.hide{display:none}
+@media(prefers-reduced-motion:reduce){.vo-btn,.vo-cta{animation:none}}
 .score-pill{position:fixed;bottom:16px;right:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:8px 16px;z-index:200;display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:13px;font-weight:700;opacity:0;transform:translateY(10px);transition:all .4s ease}
 .score-pill.show{opacity:1;transform:translateY(0)}
 .score-icon{font-size:16px}
@@ -224,7 +229,8 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <div class="tap-zone tap-right" id="tapRight"></div>
 <canvas id="confetti"></canvas>
 <div class="emoji-rain" id="emojiRain"></div>
-<button class="vo-btn" id="voBtn" aria-label="Toggle voiceover" title="Voiceover">&#128264;</button>
+<button class="vo-btn" id="voBtn" aria-label="Turn voiceover on or off"><span class="vo-ico">&#128264;</span><span class="vo-txt">Turn on voiceover</span></button>
+<button class="vo-cta" id="voCta">&#128266; Play with voiceover</button>
 <div class="score-pill" id="scorePill"><span class="score-icon">&#9733;</span> Score: <span class="score-val" id="scoreVal">0</span>/5</div>
 
 <div class="slides-wrap" id="slidesWrap">
@@ -271,11 +277,11 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     <div class="hours-grid reveal">
       <div class="hours-item"><div class="hours-name">Karl &mdash; Team Lead &amp; Automation</div><div class="hours-val">1,658</div></div>
       <div class="hours-item"><div class="hours-name">Dom &mdash; Call Fronting</div><div class="hours-val">1,651</div></div>
-      <div class="hours-item"><div class="hours-name">King &mdash; Lead Mgmt &amp; Calling</div><div class="hours-val">1,669</div></div>
+      <div class="hours-item"><div class="hours-name">King &mdash; Call Fronting</div><div class="hours-val">1,669</div></div>
       <div class="hours-item"><div class="hours-name">Rina &mdash; Marketing &amp; Design</div><div class="hours-val">1,657</div></div>
       <div class="hours-item"><div class="hours-name">Joel &mdash; Applications &amp; Comms</div><div class="hours-val">1,187</div></div>
       <div class="hours-item"><div class="hours-name">Rey &mdash; MedSupp Quoting</div><div class="hours-val">229</div></div>
-      <div class="hours-item"><div class="hours-name">Apprile &mdash; Data &amp; Calling</div><div class="hours-val">223</div></div>
+      <div class="hours-item"><div class="hours-name">Apprile &mdash; Call Fronting</div><div class="hours-val">223</div></div>
     </div>
     <div class="reactions reveal">
       <button class="reaction-btn" data-emoji="&#128293;">&#128293;</button>
@@ -289,7 +295,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ KARL HEINRICH FERRERA ============ -->
 
 <!-- 4: Karl — Automations Big Number -->
-<section data-say="Meet Karl, our team lead. Karl distributes tasks, leads the team, and oversees every operation. On top of that, he built one hundred sixty-eight workflows and funnels this year, with over seven hundred thousand contacts enrolled. That's more than the entire population of Denver." class="slide" data-bg="linear-gradient(135deg,#0f3460,#1a1a2e 50%,#e94560)">
+<section data-say="Meet Karl, our team lead. Karl distributes tasks, leads the team, and oversees every operation. On top of that, Karl built one hundred sixty-eight workflows and funnels this year, with over seven hundred thousand contacts enrolled. That's more than the entire population of Denver." class="slide" data-bg="linear-gradient(135deg,#0f3460,#1a1a2e 50%,#e94560)">
   <div class="float-circle" style="width:400px;height:400px;background:rgba(233,69,96,0.15);top:-120px;right:-120px"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Karl Heinrich Ferrera</p>
@@ -392,25 +398,38 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 
 <!-- ============ KING LOZANO ============ -->
 
-<!-- 8: THIS OR THAT — Salesforce vs Helper -->
-<section data-say="Time for this or that. For lead management, which number was bigger? Tap your pick." data-say-after="Leads dispositioned wins, at sixteen thousand, six hundred ten." class="slide" data-bg="linear-gradient(135deg,#0f3460,#e94560)" data-interactive="tot">
+<!-- 8: King — Call Fronting (main) -->
+<section data-say="Next is King, another of our call fronters. King set two hundred ten appointments and live transfers, with one hundred twenty-eight shows and forty-two deals sold. King's best months were October and November, with twenty-two deals in November alone." class="slide" data-bg="linear-gradient(135deg,#0f3460,#16213e 50%,#e94560)">
+  <div class="float-circle" style="width:300px;height:300px;background:#e94560;top:-60px;right:-80px;animation-delay:-2s"></div>
   <div class="slide-inner">
-    <p class="eyebrow reveal">This or That</p>
-    <p class="quiz-question reveal">Which number was bigger for lead management?</p>
-    <div class="tot-wrap reveal">
-      <div class="tot-card" data-val="16610" data-wins="true"><div class="tot-label">Leads Dispositioned</div><div class="tot-number">16,610</div></div>
-      <div class="tot-vs">VS</div>
-      <div class="tot-card" data-val="11497"><div class="tot-label">Client Contacts Updated</div><div class="tot-number">11,497</div></div>
+    <p class="eyebrow reveal">King Lozano</p>
+    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Call Fronting &middot; Appointments &amp; Live Transfers</p>
+    <p class="big-number num-pop">210</p>
+    <p class="big-label reveal">appointments &amp; live transfers</p>
+    <div class="task-card reveal" style="margin-top:20px">
+      <div class="task-title">Call Fronting Results</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">210</div><div class="task-stat-label">Appointments Set</div></div>
+        <div class="task-stat"><div class="task-stat-value">128</div><div class="task-stat-label">Shows</div></div>
+        <div class="task-stat"><div class="task-stat-value">42</div><div class="task-stat-label">Deals Sold</div></div>
+        <div class="task-stat"><div class="task-stat-value">61%</div><div class="task-stat-label">Show Rate</div></div>
+      </div>
+    </div>
+    <div class="fun-compare reveal">68 appointments in November alone &mdash; that's more than 3 every business day &#128222;</div>
+    <p class="sub-text reveal" style="margin-top:12px">Peak months: 47 appointments in October, 68 in November &mdash; with 22 deals sold in November alone.</p>
+    <div class="reactions reveal">
+      <button class="reaction-btn" data-emoji="&#128293;">&#128293;</button>
+      <button class="reaction-btn" data-emoji="&#128081;">&#128081;</button>
+      <button class="reaction-btn" data-emoji="&#128640;">&#128640;</button>
     </div>
   </div>
 </section>
 
-<!-- 9: King — Accomplishments -->
-<section data-say="That was King's work. King manages leads and sets appointments. Besides dispositioning more than sixteen thousand leads, King updated over eleven thousand client contacts, uploaded eight thousand seven hundred dialer list contacts, and set two hundred ten appointments, with forty-two deals sold. November alone brought twenty-two deals." class="slide" data-bg="linear-gradient(135deg,#0f3460,#16213e 50%,#e94560)">
-  <div class="float-circle" style="width:300px;height:300px;background:#e94560;top:-60px;right:-80px;animation-delay:-2s"></div>
+<!-- 9: King — Side Tasks -->
+<section data-say="On top of call fronting, King handled side tasks: more than sixteen thousand leads dispositioned, over eleven thousand client contacts updated, eight thousand seven hundred dialer list contacts uploaded, and outreach to clients turning sixty-five. That's like sorting through every resident of a small town, one by one." class="slide" data-bg="linear-gradient(135deg,#0f3460,#e94560)">
   <div class="slide-inner">
-    <p class="eyebrow reveal">King Lozano</p>
-    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Lead Management &amp; Appointment Setting</p>
+    <p class="eyebrow reveal">King Lozano &mdash; Beyond the Phones</p>
+    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Side tasks, on top of call fronting</p>
     <div class="task-card reveal">
       <div class="task-title">Lead Management &amp; Data Operations</div>
       <div class="task-stats">
@@ -421,21 +440,12 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
       </div>
     </div>
     <div class="task-card reveal" style="margin-top:12px">
-      <div class="task-title">Appointment &amp; Live Transfer Results</div>
-      <div class="task-stats">
-        <div class="task-stat"><div class="task-stat-value">210</div><div class="task-stat-label">Appts Set</div></div>
-        <div class="task-stat"><div class="task-stat-value">128</div><div class="task-stat-label">Shows</div></div>
-        <div class="task-stat"><div class="task-stat-value">42</div><div class="task-stat-label">Deals Sold</div></div>
+      <div class="task-title">Outreach</div>
+      <div class="task-stats" style="grid-template-columns:1fr">
         <div class="task-stat"><div class="task-stat-value">132</div><div class="task-stat-label">Turning-65 Outreach Sessions</div></div>
       </div>
     </div>
     <div class="fun-compare reveal">16,610 leads &mdash; like sorting through every resident of a small town, one by one &#127968;</div>
-    <p class="sub-text reveal" style="margin-top:12px">Peak months: 47 appts in Oct, 68 in Nov &mdash; with 22 deals sold in November alone.</p>
-    <div class="reactions reveal">
-      <button class="reaction-btn" data-emoji="&#128293;">&#128293;</button>
-      <button class="reaction-btn" data-emoji="&#128081;">&#128081;</button>
-      <button class="reaction-btn" data-emoji="&#128640;">&#128640;</button>
-    </div>
   </div>
 </section>
 
@@ -489,7 +499,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ JOEL PRESINCULA ============ -->
 
 <!-- 12: Joel — Accomplishments -->
-<section data-say="Joel joined the team in April and handles applications and client communications. He tracked one thousand three hundred fifty applications, verified nine hundred twenty-four, and helped bring in four hundred forty-four Google reviews. That's about seven applications every business day." class="slide" data-bg="linear-gradient(135deg,#533483,#e94560 50%,#f38181)">
+<section data-say="Joel joined the team in April and handles applications and client communications. Joel tracked one thousand three hundred fifty applications, verified nine hundred twenty-four, and helped bring in four hundred forty-four Google reviews. That's about seven applications every business day." class="slide" data-bg="linear-gradient(135deg,#533483,#e94560 50%,#f38181)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Joel Presincula</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Application Processing &amp; Client Communications</p>
@@ -524,7 +534,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 <!-- ============ REY ANTHONY FETIZANAN ============ -->
 
 <!-- 13: Rey — Accomplishments -->
-<section data-say="Rey joined in November and focuses on Medicare Supplement quoting. In about five weeks, he generated four hundred sixty-four quotes. That's nearly one every twenty-five minutes." class="slide" data-bg="linear-gradient(135deg,#0f3460,#533483)">
+<section data-say="Rey joined in November and focuses on Medicare Supplement quoting. In about five weeks, Rey generated four hundred sixty-four quotes. That's nearly one every twenty-five minutes." class="slide" data-bg="linear-gradient(135deg,#0f3460,#533483)">
   <div class="float-circle" style="width:280px;height:280px;background:#533483;top:-60px;left:-80px;animation-delay:-4s"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Rey Anthony Fetizanan</p>
@@ -551,34 +561,43 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
 
 <!-- ============ APPRILE NAVARRO ============ -->
 
-<!-- 14: QUIZ — Duplicates -->
-<section data-say="Our newest team member, Apprile, started in November. How many duplicate records do you think she cleaned up in just five weeks?" data-say-after="One thousand six hundred eighty. That's about sixty-seven records cleaned every single day." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483)" data-interactive="quiz" data-answer="1" data-points="1">
+<!-- 14: QUIZ — Apprile deals -->
+<section data-say="Our newest call fronter, Apprile, joined in November. How many deals do you think Apprile's appointments closed in just five weeks?" data-say-after="Nine deals, from twenty-three appointments. That's almost two deals a week, from day one." class="slide" data-bg="linear-gradient(135deg,#e94560,#533483)" data-interactive="quiz" data-answer="1" data-points="1">
   <div class="float-circle" style="width:320px;height:320px;background:#fff;bottom:-80px;right:-80px"></div>
   <div class="slide-inner">
     <p class="eyebrow reveal">Apprile Navarro &mdash; Pop Quiz</p>
-    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Data Cleanup, Client Comms &amp; Appointment Setting</p>
-    <p class="quiz-question reveal">Our newest team member started in November. How many duplicate records did she clean up in just ~5 weeks?</p>
+    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Call Fronting &middot; Appointments &amp; Live Transfers</p>
+    <p class="quiz-question reveal">Our newest call fronter joined in November. How many deals did Apprile's appointments close in just ~5 weeks?</p>
     <div class="quiz-options reveal">
-      <button class="quiz-opt" data-idx="0">About 400</button>
-      <button class="quiz-opt" data-idx="1">Over 1,600</button>
-      <button class="quiz-opt" data-idx="2">Nearly 3,000</button>
+      <button class="quiz-opt" data-idx="0">3 deals</button>
+      <button class="quiz-opt" data-idx="1">9 deals</button>
+      <button class="quiz-opt" data-idx="2">15 deals</button>
     </div>
     <div class="quiz-result">
-      <div class="quiz-result-number">1,680</div>
-      <div class="quiz-result-label">duplicates merged in just ~5 weeks on the job</div>
-      <div class="fun-compare">That's about 67 records cleaned every single day &mdash; like organizing a messy filing cabinet on fast-forward &#128451;</div>
+      <div class="quiz-result-number">9</div>
+      <div class="quiz-result-label">deals sold from 23 appointments in ~5 weeks</div>
+      <div class="fun-compare">That's almost 2 deals every single week &mdash; from day one &#128640;</div>
     </div>
   </div>
 </section>
 
-<!-- 15: Apprile — Full Accomplishments + Results -->
-<section data-say="In just five weeks, Apprile also handled four hundred four client conversations and set twenty-three appointments, with nine deals sold. That's almost two deals a week, from day one." class="slide" data-bg="linear-gradient(135deg,#2d1b69,#e94560)">
+<!-- 15: Apprile — Call Fronting + Side Tasks -->
+<section data-say="Apprile's appointments had a seventy-eight percent show rate. And on the side, Apprile cleaned up one thousand six hundred eighty duplicate records and handled four hundred four client conversations. That's about sixty-seven records cleaned every single day." class="slide" data-bg="linear-gradient(135deg,#2d1b69,#e94560)">
   <div class="slide-inner">
     <p class="eyebrow reveal">Apprile Navarro</p>
-    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Data Cleanup, Client Comms &amp; Appointment Setting</p>
+    <p class="sub-text reveal" style="margin-top:0;margin-bottom:8px;opacity:.4;font-style:italic;font-size:12px">Call Fronting &middot; Appointments &amp; Live Transfers</p>
     <p class="sub-text reveal" style="margin-top:0;margin-bottom:12px;opacity:.5;font-style:italic">Joined the team in November</p>
     <div class="task-card reveal">
-      <div class="task-title">Data Cleanup &amp; Client Comms</div>
+      <div class="task-title">Call Fronting Results &mdash; in ~5 Weeks</div>
+      <div class="task-stats">
+        <div class="task-stat"><div class="task-stat-value">23</div><div class="task-stat-label">Appointments Set</div></div>
+        <div class="task-stat"><div class="task-stat-value">18</div><div class="task-stat-label">Shows</div></div>
+        <div class="task-stat"><div class="task-stat-value">9</div><div class="task-stat-label">Deals Sold</div></div>
+        <div class="task-stat"><div class="task-stat-value">78%</div><div class="task-stat-label">Show Rate</div></div>
+      </div>
+    </div>
+    <div class="task-card reveal" style="margin-top:12px">
+      <div class="task-title">Side Tasks</div>
       <div class="task-stats">
         <div class="task-stat"><div class="task-stat-value">1,680</div><div class="task-stat-label">Duplicates Merged</div></div>
         <div class="task-stat"><div class="task-stat-value">404</div><div class="task-stat-label">Client Conversations</div></div>
@@ -586,15 +605,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
         <div class="task-stat"><div class="task-stat-value">276</div><div class="task-stat-label">Inbox Sessions</div></div>
       </div>
     </div>
-    <div class="task-card reveal" style="margin-top:12px">
-      <div class="task-title">Appointment Results &mdash; in ~5 Weeks</div>
-      <div class="task-stats three">
-        <div class="task-stat"><div class="task-stat-value">23</div><div class="task-stat-label">Appts Set</div></div>
-        <div class="task-stat"><div class="task-stat-value">18</div><div class="task-stat-label">Shows</div></div>
-        <div class="task-stat"><div class="task-stat-value">9</div><div class="task-stat-label">Deals Sold</div></div>
-      </div>
-    </div>
-    <div class="fun-compare reveal">9 deals in ~5 weeks &mdash; like closing almost 2 deals every single week from day one &#128640;</div>
+    <div class="fun-compare reveal">1,680 duplicates cleaned &mdash; about 67 records a day, like organizing a messy filing cabinet on fast-forward &#128451;</div>
     <div class="reactions reveal">
       <button class="reaction-btn" data-emoji="&#128293;">&#128293;</button>
       <button class="reaction-btn" data-emoji="&#128079;">&#128079;</button>
@@ -757,7 +768,7 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
     resetAnimations(next);
     prev.classList.remove('active');prev.classList.add(d==='right'?'exit-left':'exit-right');
     next.classList.remove('exit-left','exit-right');next.classList.add('active');
-    current=idx;updateProgress();updateTapZones();if(window.voSpeakSlide)voSpeakSlide();
+    current=idx;updateProgress();updateTapZones();if(window.voSpeakSlide){voSpeakSlide();voSyncCta()}
     if(next.dataset.confetti==='true')fireConfetti();
     animateCounters(next);
     const pill=document.getElementById('scorePill');
@@ -916,11 +927,16 @@ body{font-family:var(--font-body);background:#000;color:#fff;-webkit-font-smooth
   }
   window.voSpeakSlide=function(){const s=slides[current],n=current+1;play(s.dataset.answered&&s.dataset.sayAfter?'s'+n+'b':'s'+n)};
   window.voSpeakAfter=function(slide){const i=slides.indexOf(slide);if(i===current&&slide.dataset.sayAfter)play('s'+(i+1)+'b')};
-  voBtn.addEventListener('click',e=>{
-    e.stopPropagation();voOn=!voOn;
-    voBtn.classList.toggle('on',voOn);voBtn.innerHTML=voOn?'&#128266;':'&#128264;';
-    if(voOn)voSpeakSlide();else voAudio.pause();
-  });
+  const voCta=document.getElementById('voCta');
+  function setVo(on){
+    voOn=on;voBtn.classList.toggle('on',on);
+    voBtn.innerHTML=on?'<span class="vo-ico">&#128266;</span><span class="vo-txt">Voiceover on</span>':'<span class="vo-ico">&#128264;</span><span class="vo-txt">Turn on voiceover</span>';
+    voCta.classList.toggle('hide',on||current!==0);
+    if(on)voSpeakSlide();else voAudio.pause();
+  }
+  voBtn.addEventListener('click',e=>{e.stopPropagation();setVo(!voOn)});
+  voCta.addEventListener('click',e=>{e.stopPropagation();setVo(true)});
+  window.voSyncCta=function(){voCta.classList.toggle('hide',voOn||current!==0)};
 
   // Update score on closing slide
   const closingText=document.getElementById('closingText');
